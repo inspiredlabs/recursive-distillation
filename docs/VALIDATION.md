@@ -95,6 +95,10 @@ HF_HUB_OFFLINE=1 python scripts/eval_vision.py \
 
 The [bounded vision pilot](VISION_PILOT.md) subsequently trained the 3-bit language path on actual image–question–answer pairs. Its 32-step supervised adapter improved synthetic OCR from **10/32 to 29/32** on a code-disjoint holdout and repeated **14/32 to 29/32** on a new, untouched 32-image confirmation set. A blank-image control scored **0/32**. Standard image-conditioned KD reached **25/32**; the adapted 4-bit teacher itself scored **14/32** on the first set. These are exact-answer synthetic OCR results, not evidence of general vision quality. The supervised adapter raised held-out text perplexity from **15.469 to 15.943** (+3.06%), so it remains an experiment under `.cache`, not the application default. The original checkpoints and adapters are retained.
 
+### Verified 8-bit teacher and text replay
+
+The [next bounded run](VISION_REPLAY.md) restored the pinned 8-bit checkpoint and checked all generated training pairs. It answered **29/64** training and **12/32** held-out codes exactly. Image KD therefore used teacher probabilities only on verified teacher-correct pairs, while every image kept a known-answer loss; each update also replayed training-set text. That adapter reached **29/32** on the first OCR set, **28/32** on the repeated confirmation set, and **14.869** text perplexity. The matched **no-teacher** replay control reached **29/32**, **29/32**, and **14.664** respectively, with lower peak memory. The 8-bit teacher did not add value on these measured sets. The confirmation set was seen in the prior pilot, and neither run establishes real-world vision quality or application readiness.
+
 ### Reproduce the gate
 
 Use `mlx` and `mlx-lm`, cached pinned models, and disjoint training and evaluation directories. Keep generated adapters under `.cache` rather than in Git. [The trainer](../scripts/train_kd.py) has an explicit output path and refuses to overwrite it. To score a candidate with the same equation and window order, run:

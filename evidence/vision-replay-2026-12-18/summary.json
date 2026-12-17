@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-18",
+  "scope": "bounded synthetic OCR and in-repository text pilot; not a general vision benchmark",
+  "teacher": {
+    "model": "mlx-community/Qwen3-VL-2B-Instruct-8bit",
+    "revision": "b0338e0e843d8e1befe873d144b81fefdc47efa6",
+    "train_exact": [29, 64],
+    "heldout_exact": [12, 32],
+    "verification": "teacher8-train.json",
+    "heldout": "teacher8-heldout.json"
+  },
+  "student": {
+    "model": "mlx-community/Qwen3-VL-2B-Instruct-3bit",
+    "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+    "initial_adapter_sha256": "b819c949b8673c0ed85832c5532d0523573d0c790ce65caab43c3ba175d2846b"
+  },
+  "data": {
+    "image_train_count": 64,
+    "image_train_manifest_sha256": "1c1470ec55ea592b18ccd883b02860e1271a8a9c7cf7f9b23afe05d935286080",
+    "image_holdout_count": 32,
+    "image_confirmation_count": 32,
+    "text_replay_file_count": 11,
+    "text_replay_sha256": "465029fca671da37a153e6dc504fe2345be43f26504af5609643e9b422a33816",
+    "text_design_holdout_file_count": 14,
+    "text_design_holdout_sha256": "b5463f849cda3e80a22685a33261ed6e63be472074434f2dbdee91aee43c59a5",
+    "text_design_holdout_tokens": 32768,
+    "text_reference_holdout_file_count": 7,
+    "text_reference_holdout_sha256": "40ee5c08600cc08fd9bb1425560ff654c69fdabadc487f7c5ac4d58f207b285f",
+    "text_reference_holdout_tokens": 3072
+  },
+  "protocol": {
+    "steps": 32,
+    "image_updates": "same 32 images, order, rank-8 LoRA, and learning rate 1e-5 in both arms",
+    "teacher_arm": "gold image CE plus 20% 8-bit image KD only when exact teacher answer matched the known label; 30% text replay with half gold and half 8-bit teacher loss",
+    "teacher_correct_images_encountered": 14,
+    "control_arm": "gold image CE plus 30% gold text replay; no teacher logits",
+    "text_replay_sequence": 128,
+    "all_bases_and_prior_adapters": "read-only"
+  },
+  "results": [
+    {"name": "previous-3bit", "image_holdout": [10, 32], "image_confirmation": [14, 32], "design_text_perplexity": 15.469, "reference_text_perplexity": 10.299},
+    {"name": "image-only-sft-32", "image_holdout": [29, 32], "image_confirmation": [29, 32], "design_text_perplexity": 15.943, "adapter_sha256": "590f3ada22eb5c325bed700a41c3cd511c71a5f228562a2477393aa61c7036ab"},
+    {"name": "verified-8bit-kd-plus-text-replay", "image_holdout": [29, 32], "image_confirmation": [28, 32], "design_text_perplexity": 14.869, "reference_text_perplexity": 9.968, "blank_image": [0, 32], "original_eight_content": [8, 8], "training_seconds": 22.46, "peak_mlx_gb": 6.316, "adapter_sha256": "0dc66aa39fb6faf8606cab6bb2f47d7cada2099a3f5ee3aabac6940138d1d511", "raw": ["mixed-heldout.json", "mixed-confirmation.json", "mixed-blank.json", "mixed-smoke.json"]},
+    {"name": "gold-image-plus-text-replay-control", "image_holdout": [29, 32], "image_confirmation": [29, 32], "design_text_perplexity": 14.664, "reference_text_perplexity": 9.784, "blank_image": [0, 32], "original_eight_content": [8, 8], "training_seconds": 16.94, "peak_mlx_gb": 3.34, "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb", "raw": ["replay-heldout.json", "replay-confirmation.json", "replay-blank.json", "replay-smoke.json"]}
+  ],
+  "decision": "On these bounded tests, verified 8-bit teacher logits did not add value; the no-teacher text-replay control is the stronger local candidate. Neither is validated on photographs, documents, or the application vision path."
+}

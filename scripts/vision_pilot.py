@@ -205,11 +205,11 @@ def evaluate(args) -> None:
     from mlx_vlm.utils import load_config
 
     rows = read_rows(args.data, args.split)
-    model_path = args.teacher_path if args.model == "teacher" else args.student_path
+    model_path = args.model_path or (args.teacher_path if args.model == "teacher" else args.student_path)
     adapter = args.adapter
-    if not (adapter / "adapters.safetensors").is_file():
+    if adapter and not (adapter / "adapters.safetensors").is_file():
         raise FileNotFoundError(adapter)
-    model, processor = load(str(model_path), adapter_path=str(adapter))
+    model, processor = load(str(model_path), adapter_path=str(adapter) if adapter else None)
     config = load_config(str(model_path))
     results = []
     start = time.monotonic()
@@ -224,7 +224,7 @@ def evaluate(args) -> None:
             print(f"eval {index}/{len(rows)} correct={sum(r['correct'] for r in results)}", flush=True)
         mx.clear_cache()
     by_font = {font: {"correct": sum(r["correct"] for r in results if r["font"] == font), "total": sum(r["font"] == font for r in results)} for font in sorted({r["font"] for r in results})}
-    record = {"label": args.label, "model_revision": model_path.name, "adapter_sha256": digest(adapter / "adapters.safetensors"), "evaluation_split": args.split, "evaluation_manifest_sha256": digest(args.data / f"{args.split}.json"), "blank_image": args.blank_image, "correct": sum(r["correct"] for r in results), "total": len(results), "by_font": by_font, "seconds": round(time.monotonic() - start, 2), "results": results}
+    record = {"label": args.label, "model_revision": model_path.name, "adapter_sha256": digest(adapter / "adapters.safetensors") if adapter else None, "evaluation_split": args.split, "evaluation_manifest_sha256": digest(args.data / f"{args.split}.json"), "blank_image": args.blank_image, "correct": sum(r["correct"] for r in results), "total": len(results), "by_font": by_font, "seconds": round(time.monotonic() - start, 2), "results": results}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(record, indent=2) + "\n")
     print(json.dumps({"label": args.label, "correct": record["correct"], "total": record["total"], "by_font": by_font, "seconds": record["seconds"]}), flush=True)
@@ -250,12 +250,13 @@ def main() -> None:
     train_parser.add_argument("--kd-weight", type=float, default=0.3)
     eval_parser = sub.add_parser("eval")
     eval_parser.add_argument("--data", type=Path, required=True)
-    eval_parser.add_argument("--split", choices=("heldout", "confirmation"), default="heldout")
+    eval_parser.add_argument("--split", choices=("train", "heldout", "confirmation"), default="heldout")
     eval_parser.add_argument("--student-path", type=Path, default=STUDENT)
     eval_parser.add_argument("--teacher-path", type=Path, default=TEACHER)
+    eval_parser.add_argument("--model-path", type=Path, help="Override the selected cached model; omit --adapter for a base checkpoint")
     eval_parser.add_argument("--model", choices=("student", "teacher"), default="student")
     eval_parser.add_argument("--blank-image", action="store_true", help="Counterfactual: replace every held-out image with white pixels")
-    eval_parser.add_argument("--adapter", type=Path, required=True)
+    eval_parser.add_argument("--adapter", type=Path)
     eval_parser.add_argument("--label", required=True)
     eval_parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
