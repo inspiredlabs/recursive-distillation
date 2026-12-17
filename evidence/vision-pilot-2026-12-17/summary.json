@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-17",
+  "scope": "bounded synthetic two-character OCR pilot; not a general vision benchmark",
+  "hardware": "Apple M4",
+  "training_stack": {"mlx": "0.32.5", "mlx-vlm": "0.8.5", "pillow": "13.0.0"},
+  "text_evaluation_stack": {"mlx": "0.32.3", "mlx-lm": "0.32.0"},
+  "student_revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+  "teacher_revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+  "initial_student_adapter_sha256": "b819c949b8673c0ed85832c5532d0523573d0c790ce65caab43c3ba175d2846b",
+  "teacher_adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+  "data": {
+    "seed": 20261217,
+    "train_images": 64,
+    "heldout_images": 32,
+    "heldout_same_font": 16,
+    "heldout_unseen_font": 16,
+    "train_manifest_sha256": "1c1470ec55ea592b18ccd883b02860e1271a8a9c7cf7f9b23afe05d935286080",
+    "heldout_manifest_sha256": "45752aa6c32e3920ef04967ffd48af288d5c681863cc24d8a4f03b70900af0e1",
+    "confirmation_images": 32,
+    "confirmation_manifest_sha256": "4d75d1aa67b60b3dd2699cb8152d9c25eb419f614b1551f006ab496d789bf908",
+    "text_heldout_sha256": "b5463f849cda3e80a22685a33261ed6e63be472074434f2dbdee91aee43c59a5",
+    "text_tokens": 32768
+  },
+  "protocol": {
+    "student_initialization": "existing text-distilled 3-bit generation 3 adapter",
+    "trainable": "rank-8 LoRA in the last 16 language layers; 224 tensors; frozen vision tower and base",
+    "loss_sft": "gold answer-token cross-entropy conditioned on image and question",
+    "loss_kd": "0.7 gold answer-token cross-entropy + 0.3 full-vocabulary teacher cross-entropy, conditioned on the same image and question",
+    "evaluation": "greedy decoding, exact case-insensitive two-character answer; 32 unseen code combinations; same prompt on every image"
+  },
+  "runs": [
+    {"name": "previous-3bit", "ocr_correct": 10, "ocr_total": 32, "text_perplexity": 15.469, "raw": "baseline.json"},
+    {"name": "adapted-4bit-teacher", "ocr_correct": 14, "ocr_total": 32, "raw": "teacher-eval.json"},
+    {"name": "sft-16", "steps": 16, "lr": 0.00001, "ocr_correct": 23, "ocr_total": 32, "text_perplexity": 15.889, "adapter_sha256": "19afde58e50edc21d7c7f956ecff2685d589595a98f6bfaf78d983920511c4bb", "raw": "sft-16-eval.json"},
+    {"name": "sft-32-lowrate", "steps": 32, "lr": 0.000003, "ocr_correct": 25, "ocr_total": 32, "text_perplexity": 15.605, "adapter_sha256": "7ce5d5ad471e582355b2de2bb3a79180e8f7a7a874f300f6ebc96d831a6dd279", "raw": "sft-32-lowrate-eval.json"},
+    {"name": "kd-32", "steps": 32, "lr": 0.00001, "ocr_correct": 25, "ocr_total": 32, "text_perplexity": 15.506, "adapter_sha256": "2361714c0a9b84a081ce10404b114b366fe1837b0d287a3389ede05dd83dcc3b", "raw": "kd-eval.json"},
+    {"name": "sft-32", "steps": 32, "lr": 0.00001, "ocr_correct": 29, "ocr_total": 32, "text_perplexity": 15.943, "adapter_sha256": "590f3ada22eb5c325bed700a41c3cd511c71a5f228562a2477393aa61c7036ab", "raw": "sft-eval.json"},
+    {"name": "sft-32-blank-image", "ocr_correct": 0, "ocr_total": 32, "raw": "sft-blank-eval.json"}
+  ],
+  "original_eight_image_check": {
+    "previous_3bit_content_correct": 6,
+    "sft_32_content_correct": 8,
+    "kd_32_content_correct": 6,
+    "warning": "M4 and A7 codes recur in the 32-image holdout, so this eight-image check is a regression diagnostic, not an independent second holdout"
+  },
+  "untouched_confirmation": {
+    "previous_3bit": {"correct": 14, "total": 32, "raw": "baseline-confirmation.json"},
+    "sft_32": {"correct": 29, "total": 32, "raw": "sft-confirmation.json"},
+    "font_split": "16 Courier and 16 Times New Roman; codes disjoint from both training and model-selection holdout"
+  },
+  "decision": "sft-32 is the best measured OCR adapter and repeated 29/32 on untouched confirmation, but do not switch the application default: text perplexity rose 3.06%, and photographs and the full app vision path were not tested"
+}

@@ -91,6 +91,10 @@ HF_HUB_OFFLINE=1 python scripts/eval_vision.py \
 
 **Decision:** The 3-bit hypothesis passed the held-out **text** gate, but did not improve this image check and did not match the 4-bit teacher's OCR. Keep the 4-bit model and all original bases for visual tasks until a larger, task-representative image evaluation and the complete application loop pass. An isolated 8-bit teacher can be downloaded again at the pinned revision if retraining is needed.
 
+### Image-conditioned follow-up
+
+The [bounded vision pilot](VISION_PILOT.md) subsequently trained the 3-bit language path on actual image–question–answer pairs. Its 32-step supervised adapter improved synthetic OCR from **10/32 to 29/32** on a code-disjoint holdout and repeated **14/32 to 29/32** on a new, untouched 32-image confirmation set. A blank-image control scored **0/32**. Standard image-conditioned KD reached **25/32**; the adapted 4-bit teacher itself scored **14/32** on the first set. These are exact-answer synthetic OCR results, not evidence of general vision quality. The supervised adapter raised held-out text perplexity from **15.469 to 15.943** (+3.06%), so it remains an experiment under `.cache`, not the application default. The original checkpoints and adapters are retained.
+
 ### Reproduce the gate
 
 Use `mlx` and `mlx-lm`, cached pinned models, and disjoint training and evaluation directories. Keep generated adapters under `.cache` rather than in Git. [The trainer](../scripts/train_kd.py) has an explicit output path and refuses to overwrite it. To score a candidate with the same equation and window order, run:

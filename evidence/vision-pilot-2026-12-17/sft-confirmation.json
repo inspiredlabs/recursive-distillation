@@ -1,0 +1,279 @@
+{
+  "label": "sft-32-confirmation",
+  "model_revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+  "adapter_sha256": "590f3ada22eb5c325bed700a41c3cd511c71a5f228562a2477393aa61c7036ab",
+  "evaluation_split": "confirmation",
+  "evaluation_manifest_sha256": "4d75d1aa67b60b3dd2699cb8152d9c25eb419f614b1551f006ab496d789bf908",
+  "blank_image": false,
+  "correct": 29,
+  "total": 32,
+  "by_font": {
+    "courier": {
+      "correct": 14,
+      "total": 16
+    },
+    "times": {
+      "correct": 15,
+      "total": 16
+    }
+  },
+  "seconds": 7.25,
+  "results": [
+    {
+      "id": "000-H0",
+      "expected": "H0",
+      "reply": "H0",
+      "correct": true,
+      "font": "courier",
+      "image_sha256": "27b8c83fa7699c430a63ccb3f0447cd400270496c0f93a6fd5bfd33ceb8e2caa"
+    },
+    {
+      "id": "001-D3",
+      "expected": "D3",
+      "reply": "D3",
+      "correct": true,
+      "font": "times",
+      "image_sha256": "0b4e33fe667730a32f1a81110fbfaaf23771dbfdaeabbd69e65addcebaa9f157"
+    },
+    {
+      "id": "002-F3",
+      "expected": "F3",
+      "reply": "P3",
+      "correct": false,
+      "font": "courier",
+      "image_sha256": "f672239f14ade90d2202505a85969c498918c86c461fb3ccdaac3dcb763b1a38"
+    },
+    {
+      "id": "003-Y8",
+      "expected": "Y8",
+      "reply": "Y8",
+      "correct": true,
+      "font": "times",
+      "image_sha256": "3ad05cd7dbdf11e226a2e9e224d0640c8f0c5e78db31a3833df3b87d5572650b"
+    },
+    {
+      "id": "004-B4",
+      "expected": "B4",
+      "reply": "B4",
+      "correct": true,
+      "font": "courier",
+      "image_sha256": "c14eb653593e0e862551ecb77e1c76ebd38daa5e63755635be0452463e9c7d5b"
+    },
+    {
+      "id": "005-J9",
+      "expected": "J9",
+      "reply": "J9",
+      "correct": true,
+      "font": "times",
+      "image_sha256": "fd1f4d459b28123ae68eb3a5260478342228abe1e8155a7820931a6013cc5724"
+    },
+    {
+      "id": "006-L8",
+      "expected": "L8",
+      "reply": "L8",
+      "correct": true,
+      "font": "courier",
+      "image_sha256": "162e53bb3b5a6c03479caaf2db0083bf2c01601a8c007042c0095f3759740b29"
+    },
+    {
+      "id": "007-M9",
+      "expected": "M9",
+      "reply": "M9",
+      "correct": true,
+      "font": "times",
+      "image_sha256": "cf8463e6daabe959973fcc66a5273baead0e07d7053a26a5a289bdf39e2f2792"
+    },
+    {
+      "id": "008-P2",
+      "expected": "P2",
+      "reply": "P2",
+      "correct": true,
+      "font": "courier",
+      "image_sha256": "31784a3bbd3ec989d63e62bc933f8ae1650d045ddc417df1874f07ede5f50911"
+    },
+    {
+      "id": "009-B5",
+      "expected": "B5",
+      "reply": "B5",
+      "correct": true,
+      "font": "times",
+      "image_sha256": "f39ca4355fa2547579c5e0e25f764a1f71f9f86eadf8317fbada152ce0fa60d2"
+    },
+    {
+      "id": "010-C3",
+      "expected": "C3",
+      "reply": "C3",
+      "correct": true,
+      "font": "courier",
+      "image_sha256": "f84c51235f75a0a1a09697e49b94c3f3f7dfe5382f5a3c4492dbd8a44ec56440"
+    },
+    {
+      "id": "011-N2",
+      "expected": "N2",
+      "reply": "N2",
+      "correct": true,
+      "font": "times",
+      "image_sha256": "c5d609789882f9eb1ecb286e8c7a32150bc20c2f899dec5e6e98efef0825e4db"
+    },
+    {
+      "id": "012-G5",
+      "expected": "G5",
+      "reply": "C5",
+      "correct": false,
+      "font": "courier",
+      "image_sha256": "12ab70370e3691f631803f1cf4a81f08a04dce71a0726f841f542d476e54645a"
+    },
+    {
+      "id": "013-S7",
+      "expected": "S7",
+      "reply": "S7",
+      "correct": true,
+      "font": "times",
+      "image_sha256": "76f22777dd494a8dcbbf6988e1015335d3f9ea7d9060a2101713ee010299847a"
+    },
+    {
+      "id": "014-P0",
+      "expected": "P0",
+      "reply": "P0",
+      "correct": true,
+      "font": "courier",
+      "image_sha256": "f0e5d31de38624f12365ead5b2317c540c6a169c5ffd98eeab46028ec96f6835"
+    },
+    {
+      "id": "015-B2",
+      "expected": "B2",
+      "reply": "B2",
+      "correct": true,
+      "font": "times",
+      "image_sha256": "3f8bc2ff96fb7e113c50cb714fad5533439127a0974764c589e859676e6f2455"
+    },
+    {
+      "id": "016-D8",
+      "expected": "D8",
+      "reply": "D8",
+      "correct": true,
+      "font": "courier",
+      "image_sha256": "44930603d8d503a44fd9edac505685b4eba376ff3f7db94fe9576b3400238eaf"
+    },
+    {
+      "id": "017-Y1",
+      "expected": "Y1",
+      "reply": "V1",
+      "correct": false,
+      "font": "times",
+      "image_sha256": "3560cc302b2fdebbc8b5733cd2e4260722a9ec26afd89d26f83e5f026b509e73"
+    },
+    {
+      "id": "018-F8",
+      "expected": "F8",
+      "reply": "F8",
+      "correct": true,
+      "font": "courier",
+      "image_sha256": "f8b9118e3d37ddc3bc7ccf0954efeaded7979562417c6e2220781f24f7fc7928"
+    },
+    {
+      "id": "019-C2",
+      "expected": "C2",
+      "reply": "C2",
+      "correct": true,
+      "font": "times",
+      "image_sha256": "8714b174c2ee2de3c19b747735539be0f4073abe6aa2d17b85c633eb6eecac1f"
+    },
+    {
+      "id": "020-H9",
+      "expected": "H9",
+      "reply": "H9",
+      "correct": true,
+      "font": "courier",
+      "image_sha256": "6bac6b13f47f81b9ba2135d895dab499be3ea30491277be87eaebe34cd1ec106"
+    },
+    {
+      "id": "021-K1",
+      "expected": "K1",
+      "reply": "K1",
+      "correct": true,
+      "font": "times",
+      "image_sha256": "5abd97fd6d8e5e5f5d930d274c7b9efa712f03caac79e8d7be2afa42312d5233"
+    },
+    {
+      "id": "022-J6",
+      "expected": "J6",
+      "reply": "J6",
+      "correct": true,
+      "font": "courier",
+      "image_sha256": "0e7f9db6e2bdb3fe59449316df8a6f07418c96a19dd1e36c3368c6a9b4658320"
+    },
+    {
+      "id": "023-N4",
+      "expected": "N4",
+      "reply": "N4",
+      "correct": true,
+      "font": "times",
+      "image_sha256": "1d23a6c119294ff77490b1c83492e6ef4a8481b19d5b850be07b085ced8c0eb4"
+    },
+    {
+      "id": "024-D6",
+      "expected": "D6",
+      "reply": "D6",
+      "correct": true,
+      "font": "courier",
+      "image_sha256": "c353e5bf95c28dd6688b22d8e9382fd45b6e6b8ae600c25e69a208c362e2b872"
+    },
+    {
+      "id": "025-H2",
+      "expected": "H2",
+      "reply": "H2",
+      "correct": true,
+      "font": "times",
+      "image_sha256": "8395236b6daa37be881fdd37353dccce31eda7ef7595422fcd1b905faea8dc70"
+    },
+    {
+      "id": "026-D9",
+      "expected": "D9",
+      "reply": "D9",
+      "correct": true,
+      "font": "courier",
+      "image_sha256": "2305dc01b12ac337f2d9df617e873abf8397f0956860446bb19779118f40f1d4"
+    },
+    {
+      "id": "027-D7",
+      "expected": "D7",
+      "reply": "D7",
+      "correct": true,
+      "font": "times",
+      "image_sha256": "16a565dae2fb3c80a2a1df16d5ffd52a6389913f2bb6da23ed646ecb4df7e4ed"
+    },
+    {
+      "id": "028-S5",
+      "expected": "S5",
+      "reply": "S5",
+      "correct": true,
+      "font": "courier",
+      "image_sha256": "e30b4e2dd66822a3876e38fb57c9b166926514c9ad0aebfdf784e69eb8671dde"
+    },
+    {
+      "id": "029-X7",
+      "expected": "X7",
+      "reply": "X7",
+      "correct": true,
+      "font": "times",
+      "image_sha256": "f6af4ac4408c9a804012443c98b105435d36b6f4b2774992b6c153d71fdac089"
+    },
+    {
+      "id": "030-S4",
+      "expected": "S4",
+      "reply": "S4",
+      "correct": true,
+      "font": "courier",
+      "image_sha256": "9b06fda3270eb166ef17259f02d9ac5c150b5db51f1269ceeaee6f81ea6678ba"
+    },
+    {
+      "id": "031-V2",
+      "expected": "V2",
+      "reply": "V2",
+      "correct": true,
+      "font": "times",
+      "image_sha256": "41fadc1445a1c490a86cbfdef94167ecdb5442b56500d733359bc65ff4e59888"
+    }
+  ]
+}
