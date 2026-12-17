@@ -1,10 +1,15 @@
+---
+url: https://github.com/inspiredlabs/recursive-distillation/blob/main/docs/VALIDATION.md
+status: work-in-progress
+---
+
 # Recursive Distillation
 
 ## Validating the Method
 
-**17 December 2026 · Apple M4 · MLX · text-only evaluation**
+**17 December 2026 · Apple M4 · MLX · text and image-input checks**
 
-The test asks whether a quantized student can recover quality through repeated, bounded knowledge transfer while its base weights stay unchanged. Success means lower perplexity on held-out text and a working application load. Perplexity is lower-is-better. These results are specific to this corpus; they do not establish visual or general-chat quality.
+Can a smaller quantized Qwen3-VL-2B recover text quality without losing the ability to answer from an image? The 3-bit adapter passed the predeclared text perplexity gate, but a separate image-input check found no improvement over the previous 3-bit adapter. Both misread two printed codes that the adapted 4-bit teacher read correctly. Perplexity is lower-is-better; neither result establishes general-chat or real-world vision quality.
 
 ### Models and data
 
@@ -56,7 +61,30 @@ The preregistered comparison was the 4-bit relative improvement of 5.68%, requir
 
 The first follow-up improved quality but missed the matching-gain gate. One stronger-anchor retry met it. The winning adapter is 19 MiB (`adapters.safetensors` SHA-256 `b819c949b8673c0ed85832c5532d0523573d0c790ce65caab43c3ba175d2846b`). It loaded via `ARM_BRICKS_LLM3_ADAPTER` in `arm-bricks` and returned `READY.`. The retry peaked at 3.99 GB of MLX memory. The 3-bit result still has 21.77% higher perplexity than the improved 4-bit teacher (15.469 versus 12.703).
 
-**Decision:** The 3-bit hypothesis passed this held-out text gate. Keep the 4-bit model and all original bases until visual input and the complete application loop are separately checked. The adapter alone does not replace the 4-bit base for all tasks. An isolated 8-bit teacher can be downloaded again at the pinned revision if retraining is needed.
+### Check the vision path
+
+The earlier perplexity and application smoke tests used `mlx_lm` and text messages. They did not pass an image through the model's vision tower. To exercise that path, [`scripts/eval_vision.py`](../scripts/eval_vision.py) generated eight deterministic images in four matched pairs: red/blue square, left/right position of a red square, two-character codes `M4`/`A7`, and two/four circles. Each pair used the same prompt, so a correct change in answer requires the image. `mlx-vlm` 0.8.5 loaded each pinned checkpoint and optional LoRA in a separate process, offline, with temperature 0 and at most 20 output tokens. The [raw replies and image hashes](../evidence/vision-smoke-2026-12-17.json) are retained.
+
+| Model and adapter | Correct image answers | Exact requested format | OCR replies for `M4` / `A7` |
+| --- | ---: | ---: | --- |
+| Original 3-bit base | 6/8 | 4/8 | `N4` / `AT` |
+| 3-bit generation 2, uncut control | 6/8 | 4/8 | `N4` / `AT` |
+| **3-bit stronger-anchor retry** | **6/8** | **5/8** | `N4` / `AT` |
+| Adapted 4-bit teacher | 8/8 | 8/8 | `M4` / `a7` |
+
+All four variants answered both color, both position, and both counting questions correctly. Content scoring accepted a reply containing the sole correct choice even when it was a sentence; exact-format scoring required only the requested word or code. The new 3-bit adapter's one-point exact-format gain is **not a vision-quality gain**: it made the same two OCR errors as its uncut control. These synthetic cases establish that the adapter loads and answers image-conditioned prompts, but do not test photographs, fine-grained perception, or the full application. The current `arm-bricks` `LocalBackend` still uses `mlx_lm` text input, so this separate test does not make that application vision-capable.
+
+With `mlx-vlm==0.8.5` installed, the same offline smoke test can be rerun against the pinned, cached 3-bit checkpoint. The script also accepts a local snapshot path; omit `--adapter-path` to check the unmodified base.
+
+```sh
+HF_HUB_OFFLINE=1 python scripts/eval_vision.py \
+  --model mlx-community/Qwen3-VL-2B-Instruct-3bit \
+  --revision 8446e78c2ba4b453491e7507ea1cafd5cd678707 \
+  --adapter-path /path/to/3bit-retry-strong-anchor \
+  --label 3bit-adapted
+```
+
+**Decision:** The 3-bit hypothesis passed the held-out **text** gate, but did not improve this image check and did not match the 4-bit teacher's OCR. Keep the 4-bit model and all original bases for visual tasks until a larger, task-representative image evaluation and the complete application loop pass. An isolated 8-bit teacher can be downloaded again at the pinned revision if retraining is needed.
 
 ### Reproduce the gate
 

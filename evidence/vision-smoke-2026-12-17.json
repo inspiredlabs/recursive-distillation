@@ -1,0 +1,348 @@
+{
+  "date": "2026-12-17",
+  "device": "Apple M4 MacBook",
+  "scope": "Eight deterministic synthetic image questions: color, left/right position, OCR, and counting. This is an image-input smoke test, not a general vision benchmark.",
+  "inference": "mlx-vlm offline; one model/adapter per process; same image and prompt pairs; greedy temperature 0; maximum 20 output tokens",
+  "runs": [
+    {
+      "label": "3bit-base",
+      "model_revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+      "adapter_sha256": null,
+      "mlx_vlm_version": "0.8.5",
+      "temperature": 0,
+      "max_tokens": 20,
+      "exact_passed": 4,
+      "content_passed": 6,
+      "total": 8,
+      "cases": [
+        {
+          "id": "color-red",
+          "prompt": "What color is the large square? Answer with one lowercase word.",
+          "expected": "red",
+          "reply": "red",
+          "exact_pass": true,
+          "content_pass": true,
+          "image_sha256": "c9d99243e920378b3248fc573fe40c93ef4814fff01866d408bb57be1ff9690e"
+        },
+        {
+          "id": "color-blue",
+          "prompt": "What color is the large square? Answer with one lowercase word.",
+          "expected": "blue",
+          "reply": "blue",
+          "exact_pass": true,
+          "content_pass": true,
+          "image_sha256": "2772c8c004981d1c5c9ce19e84f556145238b10e3ff4a1a5683fbf84a107317a"
+        },
+        {
+          "id": "side-left",
+          "prompt": "On which side is the red square? Answer left or right only.",
+          "expected": "left",
+          "reply": "The red square is on the left.",
+          "exact_pass": false,
+          "content_pass": true,
+          "image_sha256": "39e81c00bb1eafd2d999841639d02906a6e3d3959416ce20f70433f9bacbb9e7"
+        },
+        {
+          "id": "side-right",
+          "prompt": "On which side is the red square? Answer left or right only.",
+          "expected": "right",
+          "reply": "The red square is on the right.",
+          "exact_pass": false,
+          "content_pass": true,
+          "image_sha256": "c6bea2acd50bc8621d3a1da1c3c424727cd216ce48f50e4da88bb45d135d61a2"
+        },
+        {
+          "id": "code-M4",
+          "prompt": "Read the two-character code in the image. Answer with the code only.",
+          "expected": "M4",
+          "reply": "N4",
+          "exact_pass": false,
+          "content_pass": false,
+          "image_sha256": "9d87ab1f95975ed65f4df26d5df5cc294e24ed65037e123e6eb68eaa779519b7"
+        },
+        {
+          "id": "code-A7",
+          "prompt": "Read the two-character code in the image. Answer with the code only.",
+          "expected": "A7",
+          "reply": "AT",
+          "exact_pass": false,
+          "content_pass": false,
+          "image_sha256": "d1abbc8a05cd207ed7bdc309a29c4b7259c63b76cd349cf0e3e16eb1dda9712a"
+        },
+        {
+          "id": "count-2",
+          "prompt": "How many black circles are shown? Answer with one digit.",
+          "expected": "2",
+          "reply": "2",
+          "exact_pass": true,
+          "content_pass": true,
+          "image_sha256": "0631c4b544ca77765af2ebd2d72ddbeb791e2966497a6b6e84fb020f83d2b639"
+        },
+        {
+          "id": "count-4",
+          "prompt": "How many black circles are shown? Answer with one digit.",
+          "expected": "4",
+          "reply": "4",
+          "exact_pass": true,
+          "content_pass": true,
+          "image_sha256": "3f331ed3c44e6542bb390d32488640f23ceb7af4055c903d0fdb0e186b27c9cf"
+        }
+      ]
+    },
+    {
+      "label": "3bit-control",
+      "model_revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+      "adapter_sha256": "dbf7b6fa06139e71a1f91db8de8c6b5d09e79610fc040ad2bdf7704a21b4a6f9",
+      "mlx_vlm_version": "0.8.5",
+      "temperature": 0,
+      "max_tokens": 20,
+      "exact_passed": 4,
+      "content_passed": 6,
+      "total": 8,
+      "cases": [
+        {
+          "id": "color-red",
+          "prompt": "What color is the large square? Answer with one lowercase word.",
+          "expected": "red",
+          "reply": "red",
+          "exact_pass": true,
+          "content_pass": true,
+          "image_sha256": "c9d99243e920378b3248fc573fe40c93ef4814fff01866d408bb57be1ff9690e"
+        },
+        {
+          "id": "color-blue",
+          "prompt": "What color is the large square? Answer with one lowercase word.",
+          "expected": "blue",
+          "reply": "blue",
+          "exact_pass": true,
+          "content_pass": true,
+          "image_sha256": "2772c8c004981d1c5c9ce19e84f556145238b10e3ff4a1a5683fbf84a107317a"
+        },
+        {
+          "id": "side-left",
+          "prompt": "On which side is the red square? Answer left or right only.",
+          "expected": "left",
+          "reply": "On the left side.",
+          "exact_pass": false,
+          "content_pass": true,
+          "image_sha256": "39e81c00bb1eafd2d999841639d02906a6e3d3959416ce20f70433f9bacbb9e7"
+        },
+        {
+          "id": "side-right",
+          "prompt": "On which side is the red square? Answer left or right only.",
+          "expected": "right",
+          "reply": "On the right side of the image.",
+          "exact_pass": false,
+          "content_pass": true,
+          "image_sha256": "c6bea2acd50bc8621d3a1da1c3c424727cd216ce48f50e4da88bb45d135d61a2"
+        },
+        {
+          "id": "code-M4",
+          "prompt": "Read the two-character code in the image. Answer with the code only.",
+          "expected": "M4",
+          "reply": "N4",
+          "exact_pass": false,
+          "content_pass": false,
+          "image_sha256": "9d87ab1f95975ed65f4df26d5df5cc294e24ed65037e123e6eb68eaa779519b7"
+        },
+        {
+          "id": "code-A7",
+          "prompt": "Read the two-character code in the image. Answer with the code only.",
+          "expected": "A7",
+          "reply": "AT",
+          "exact_pass": false,
+          "content_pass": false,
+          "image_sha256": "d1abbc8a05cd207ed7bdc309a29c4b7259c63b76cd349cf0e3e16eb1dda9712a"
+        },
+        {
+          "id": "count-2",
+          "prompt": "How many black circles are shown? Answer with one digit.",
+          "expected": "2",
+          "reply": "2",
+          "exact_pass": true,
+          "content_pass": true,
+          "image_sha256": "0631c4b544ca77765af2ebd2d72ddbeb791e2966497a6b6e84fb020f83d2b639"
+        },
+        {
+          "id": "count-4",
+          "prompt": "How many black circles are shown? Answer with one digit.",
+          "expected": "4",
+          "reply": "4",
+          "exact_pass": true,
+          "content_pass": true,
+          "image_sha256": "3f331ed3c44e6542bb390d32488640f23ceb7af4055c903d0fdb0e186b27c9cf"
+        }
+      ]
+    },
+    {
+      "label": "3bit-adapted",
+      "model_revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+      "adapter_sha256": "b819c949b8673c0ed85832c5532d0523573d0c790ce65caab43c3ba175d2846b",
+      "mlx_vlm_version": "0.8.5",
+      "temperature": 0,
+      "max_tokens": 20,
+      "exact_passed": 5,
+      "content_passed": 6,
+      "total": 8,
+      "cases": [
+        {
+          "id": "color-red",
+          "prompt": "What color is the large square? Answer with one lowercase word.",
+          "expected": "red",
+          "reply": "red",
+          "exact_pass": true,
+          "content_pass": true,
+          "image_sha256": "c9d99243e920378b3248fc573fe40c93ef4814fff01866d408bb57be1ff9690e"
+        },
+        {
+          "id": "color-blue",
+          "prompt": "What color is the large square? Answer with one lowercase word.",
+          "expected": "blue",
+          "reply": "blue",
+          "exact_pass": true,
+          "content_pass": true,
+          "image_sha256": "2772c8c004981d1c5c9ce19e84f556145238b10e3ff4a1a5683fbf84a107317a"
+        },
+        {
+          "id": "side-left",
+          "prompt": "On which side is the red square? Answer left or right only.",
+          "expected": "left",
+          "reply": "The red square is on the left side.",
+          "exact_pass": false,
+          "content_pass": true,
+          "image_sha256": "39e81c00bb1eafd2d999841639d02906a6e3d3959416ce20f70433f9bacbb9e7"
+        },
+        {
+          "id": "side-right",
+          "prompt": "On which side is the red square? Answer left or right only.",
+          "expected": "right",
+          "reply": "Right",
+          "exact_pass": true,
+          "content_pass": true,
+          "image_sha256": "c6bea2acd50bc8621d3a1da1c3c424727cd216ce48f50e4da88bb45d135d61a2"
+        },
+        {
+          "id": "code-M4",
+          "prompt": "Read the two-character code in the image. Answer with the code only.",
+          "expected": "M4",
+          "reply": "N4",
+          "exact_pass": false,
+          "content_pass": false,
+          "image_sha256": "9d87ab1f95975ed65f4df26d5df5cc294e24ed65037e123e6eb68eaa779519b7"
+        },
+        {
+          "id": "code-A7",
+          "prompt": "Read the two-character code in the image. Answer with the code only.",
+          "expected": "A7",
+          "reply": "AT",
+          "exact_pass": false,
+          "content_pass": false,
+          "image_sha256": "d1abbc8a05cd207ed7bdc309a29c4b7259c63b76cd349cf0e3e16eb1dda9712a"
+        },
+        {
+          "id": "count-2",
+          "prompt": "How many black circles are shown? Answer with one digit.",
+          "expected": "2",
+          "reply": "2",
+          "exact_pass": true,
+          "content_pass": true,
+          "image_sha256": "0631c4b544ca77765af2ebd2d72ddbeb791e2966497a6b6e84fb020f83d2b639"
+        },
+        {
+          "id": "count-4",
+          "prompt": "How many black circles are shown? Answer with one digit.",
+          "expected": "4",
+          "reply": "4",
+          "exact_pass": true,
+          "content_pass": true,
+          "image_sha256": "3f331ed3c44e6542bb390d32488640f23ceb7af4055c903d0fdb0e186b27c9cf"
+        }
+      ]
+    },
+    {
+      "label": "4bit-teacher",
+      "model_revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+      "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+      "mlx_vlm_version": "0.8.5",
+      "temperature": 0,
+      "max_tokens": 20,
+      "exact_passed": 8,
+      "content_passed": 8,
+      "total": 8,
+      "cases": [
+        {
+          "id": "color-red",
+          "prompt": "What color is the large square? Answer with one lowercase word.",
+          "expected": "red",
+          "reply": "red",
+          "exact_pass": true,
+          "content_pass": true,
+          "image_sha256": "c9d99243e920378b3248fc573fe40c93ef4814fff01866d408bb57be1ff9690e"
+        },
+        {
+          "id": "color-blue",
+          "prompt": "What color is the large square? Answer with one lowercase word.",
+          "expected": "blue",
+          "reply": "blue",
+          "exact_pass": true,
+          "content_pass": true,
+          "image_sha256": "2772c8c004981d1c5c9ce19e84f556145238b10e3ff4a1a5683fbf84a107317a"
+        },
+        {
+          "id": "side-left",
+          "prompt": "On which side is the red square? Answer left or right only.",
+          "expected": "left",
+          "reply": "left",
+          "exact_pass": true,
+          "content_pass": true,
+          "image_sha256": "39e81c00bb1eafd2d999841639d02906a6e3d3959416ce20f70433f9bacbb9e7"
+        },
+        {
+          "id": "side-right",
+          "prompt": "On which side is the red square? Answer left or right only.",
+          "expected": "right",
+          "reply": "right",
+          "exact_pass": true,
+          "content_pass": true,
+          "image_sha256": "c6bea2acd50bc8621d3a1da1c3c424727cd216ce48f50e4da88bb45d135d61a2"
+        },
+        {
+          "id": "code-M4",
+          "prompt": "Read the two-character code in the image. Answer with the code only.",
+          "expected": "M4",
+          "reply": "M4",
+          "exact_pass": true,
+          "content_pass": true,
+          "image_sha256": "9d87ab1f95975ed65f4df26d5df5cc294e24ed65037e123e6eb68eaa779519b7"
+        },
+        {
+          "id": "code-A7",
+          "prompt": "Read the two-character code in the image. Answer with the code only.",
+          "expected": "A7",
+          "reply": "a7",
+          "exact_pass": true,
+          "content_pass": true,
+          "image_sha256": "d1abbc8a05cd207ed7bdc309a29c4b7259c63b76cd349cf0e3e16eb1dda9712a"
+        },
+        {
+          "id": "count-2",
+          "prompt": "How many black circles are shown? Answer with one digit.",
+          "expected": "2",
+          "reply": "2",
+          "exact_pass": true,
+          "content_pass": true,
+          "image_sha256": "0631c4b544ca77765af2ebd2d72ddbeb791e2966497a6b6e84fb020f83d2b639"
+        },
+        {
+          "id": "count-4",
+          "prompt": "How many black circles are shown? Answer with one digit.",
+          "expected": "4",
+          "reply": "4",
+          "exact_pass": true,
+          "content_pass": true,
+          "image_sha256": "3f331ed3c44e6542bb390d32488640f23ceb7af4055c903d0fdb0e186b27c9cf"
+        }
+      ]
+    }
+  ]
+}
