@@ -14,6 +14,17 @@ The test asks whether a quantized student can recover quality through repeated, 
 | 4-bit base | [`mlx-community/Qwen3-VL-2B-Instruct-4bit`](https://huggingface.co/mlx-community/Qwen3-VL-2B-Instruct-4bit) | `9c4f5209e57b31f4b9dfba735de3fb983739c9cc` |
 | 3-bit base | [`mlx-community/Qwen3-VL-2B-Instruct-3bit`](https://huggingface.co/mlx-community/Qwen3-VL-2B-Instruct-3bit) | `8446e78c2ba4b453491e7507ea1cafd5cd678707` |
 
+### Storage and generation profile
+
+The pinned base checkpoints occupy the following space in the local Hugging Face cache. The sizes are physical `du -sk` measurements of each model cache directory on 17 December 2026; `du -sh` rounds them to 1.7G and 1.5G. Snapshot entries are symlinks into each directory's `blobs/`, so counting snapshot and blob sizes separately would double-count storage.
+
+| Base checkpoint | Cache size | Held-out text perplexity, unmodified | Generation speed | Peak inference memory |
+| --- | ---: | ---: | ---: | ---: |
+| 4-bit | 1,755,920 KiB (1.675 GiB) | 13.468 | 236 tokens/s | 1.07 GB |
+| 3-bit | 1,545,920 KiB (1.474 GiB) | 30.386 | 273 tokens/s | 0.86 GB |
+
+The 3-bit base uses 210,000 KiB (about 205 MiB, 12.0%) less cache space. The generation figures were supplied from an earlier benchmark, without its raw log or prompt and token-count settings; they have **not** been reproduced here and do not measure the new adapters. They suggest 15.7% faster generation and 19.6% lower peak inference memory for the unmodified 3-bit model. The perplexities come from `arm-bricks/apps/latency_lab/evals/llm_perplexity.py` on the held-out text described below. That script scores text and elapsed evaluation time; it does not measure generation speed or peak inference memory. The 3.99 GB peak reported later is **training** memory for a two-model distillation run, not the 3-bit inference figure.
+
 The trainer consumed 11 `arm-bricks/docs/howto/*.md` files (concatenated text SHA-256 `465029fca671da37a153e6dc504fe2345be43f26504af5609643e9b422a33816`). Fourteen `arm-bricks/docs/design/*.md` files were held out. The same evaluator scored 64 windows of 512 tokens, or 32,768 tokens, for each candidate. This is a narrow in-repository holdout; some topic overlap is possible.
 
 The checkpoint tokenizers were checked for compatibility. [The bounded MLX trainer](../scripts/train_kd.py) freezes each base and trains rank-8 LoRA on the student's last 16 transformer layers. It minimizes cross-entropy against full-vocabulary teacher probabilities, with Adam learning rate `1e-5`, epsilon `1e-6`, sequence length 128, and no dropout. Each later generation starts from a previous student adapter and mixes teacher probabilities with frozen previous-student probabilities. The original bases remain untouched.
