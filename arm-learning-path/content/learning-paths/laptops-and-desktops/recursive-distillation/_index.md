@@ -23,8 +23,17 @@ operatingsystems:
 tools_software_languages:
   - Python
   - MLX
+  - MLX LM
   - Hugging Face
 further_reading:
+  - resource:
+      title: Recursive distillation example and validation record
+      link: https://github.com/inspiredlabs/recursive-distillation
+      type: website
+  - resource:
+      title: MLX LM repository
+      link: https://github.com/ml-explore/mlx-lm
+      type: website
   - resource:
       title: Qwen3-VL-2B-Instruct-4bit model card
       link: https://huggingface.co/mlx-community/Qwen3-VL-2B-Instruct-4bit
