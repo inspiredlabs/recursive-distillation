@@ -1,0 +1,1565 @@
+{
+  "questions_sha256": "501d8e37fd65173779b22bd483986afdbdb7613b0f7f13755ae321f3587ae062",
+  "temperature": 0,
+  "max_tokens": 128,
+  "rows": [
+    {
+      "source": "astronaut.png",
+      "category": "photo",
+      "sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+      "prompt": "What color is the suit? Reply with the answer only, no explanation.",
+      "expected": "orange",
+      "3bit": {
+        "reply": "Orange.",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "a8c429c18afa7b0fd5673e598d73a21225d94c864a71bbb3885126fdecb41071",
+        "size": [
+          512,
+          512
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 0.5654891249723732,
+        "peak_mlx_gb": 2.265378693,
+        "correct": true,
+        "blank_reply": "White.",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "orange",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "a8c429c18afa7b0fd5673e598d73a21225d94c864a71bbb3885126fdecb41071",
+        "size": [
+          512,
+          512
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.4012035829946399,
+        "peak_mlx_gb": 2.351582629,
+        "correct": true,
+        "blank_reply": "white",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "astronaut.png",
+      "category": "photo",
+      "sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+      "prompt": "Which side of the image shows a flag? Left or right? Reply with the answer only, no explanation.",
+      "expected": "left",
+      "3bit": {
+        "reply": "Left",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "a8c429c18afa7b0fd5673e598d73a21225d94c864a71bbb3885126fdecb41071",
+        "size": [
+          512,
+          512
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 0.31456391606479883,
+        "peak_mlx_gb": 2.390683672,
+        "correct": true,
+        "blank_reply": "Left",
+        "blank_correct": true
+      },
+      "4bit": {
+        "reply": "left",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "a8c429c18afa7b0fd5673e598d73a21225d94c864a71bbb3885126fdecb41071",
+        "size": [
+          512,
+          512
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.33054291689768434,
+        "peak_mlx_gb": 2.605740056,
+        "correct": true,
+        "blank_reply": "right",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "camera.png",
+      "category": "photo",
+      "sha256": "b0793d2adda0fa6ae899c03989482bff9a42d3d5690fc7e3648f2795d730c23a",
+      "prompt": "What device is the person looking through? Reply with the answer only, no explanation.",
+      "expected": "camera",
+      "3bit": {
+        "reply": "Camera",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "13e2b4aa92cb1649b4aac5a4d48b38a8ea3a18b86e8abdf5a4871abf24c9d038",
+        "size": [
+          512,
+          512
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 0.31128745805472136,
+        "peak_mlx_gb": 2.390683672,
+        "correct": true,
+        "blank_reply": "The person is looking through a telescope.",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "telescope",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "13e2b4aa92cb1649b4aac5a4d48b38a8ea3a18b86e8abdf5a4871abf24c9d038",
+        "size": [
+          512,
+          512
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.3338032499887049,
+        "peak_mlx_gb": 2.605740056,
+        "correct": false,
+        "blank_reply": "laptop",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "camera.png",
+      "category": "photo",
+      "sha256": "b0793d2adda0fa6ae899c03989482bff9a42d3d5690fc7e3648f2795d730c23a",
+      "prompt": "What supports the camera? Reply with the answer only, no explanation.",
+      "expected": "tripod",
+      "3bit": {
+        "reply": "Tripod.",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "13e2b4aa92cb1649b4aac5a4d48b38a8ea3a18b86e8abdf5a4871abf24c9d038",
+        "size": [
+          512,
+          512
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 0.3224590830504894,
+        "peak_mlx_gb": 2.390683672,
+        "correct": true,
+        "blank_reply": "A camera is supported by a tripod.",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "tripod",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "13e2b4aa92cb1649b4aac5a4d48b38a8ea3a18b86e8abdf5a4871abf24c9d038",
+        "size": [
+          512,
+          512
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.3204966248013079,
+        "peak_mlx_gb": 2.605740056,
+        "correct": true,
+        "blank_reply": "The camera is supported by a tripod.",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "chelsea.png",
+      "category": "photo",
+      "sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+      "prompt": "What animal is shown? Reply with the answer only, no explanation.",
+      "expected": "cat",
+      "3bit": {
+        "reply": "Cat.",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "416b729128bfb2c3d1eb69bf9b1734a796293abc17939267b2dc94f8a5784031",
+        "size": [
+          451,
+          300
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 0.19414587505161762,
+        "peak_mlx_gb": 2.390683672,
+        "correct": true,
+        "blank_reply": "Squirrel",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "cat",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "416b729128bfb2c3d1eb69bf9b1734a796293abc17939267b2dc94f8a5784031",
+        "size": [
+          451,
+          300
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.1962122917175293,
+        "peak_mlx_gb": 2.605740056,
+        "correct": true,
+        "blank_reply": "lion",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "chelsea.png",
+      "category": "photo",
+      "sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+      "prompt": "How many of its eyes are visible? Give a digit. Reply with the answer only, no explanation.",
+      "expected": "2|two",
+      "3bit": {
+        "reply": "1",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "416b729128bfb2c3d1eb69bf9b1734a796293abc17939267b2dc94f8a5784031",
+        "size": [
+          451,
+          300
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 0.18519995920360088,
+        "peak_mlx_gb": 2.390683672,
+        "correct": false,
+        "blank_reply": "1",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "2",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "416b729128bfb2c3d1eb69bf9b1734a796293abc17939267b2dc94f8a5784031",
+        "size": [
+          451,
+          300
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.20195550005882978,
+        "peak_mlx_gb": 2.605740056,
+        "correct": true,
+        "blank_reply": "2",
+        "blank_correct": true
+      }
+    },
+    {
+      "source": "coffee.png",
+      "category": "photo",
+      "sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+      "prompt": "What utensil is on the saucer? Reply with the answer only, no explanation.",
+      "expected": "spoon|teaspoon",
+      "3bit": {
+        "reply": "Spoon.",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "0ce2b51640b9c95f19617f03eabf40c3f0368589cc1ee1190b70966165ac184f",
+        "size": [
+          600,
+          400
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 0.3024133746512234,
+        "peak_mlx_gb": 2.390683672,
+        "correct": true,
+        "blank_reply": "Spoon",
+        "blank_correct": true
+      },
+      "4bit": {
+        "reply": "spoon",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "0ce2b51640b9c95f19617f03eabf40c3f0368589cc1ee1190b70966165ac184f",
+        "size": [
+          600,
+          400
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.30489166593179107,
+        "peak_mlx_gb": 2.605740056,
+        "correct": true,
+        "blank_reply": "spoon",
+        "blank_correct": true
+      }
+    },
+    {
+      "source": "coffee.png",
+      "category": "photo",
+      "sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+      "prompt": "Is the handle on the left or right of the cup? Reply with the answer only, no explanation.",
+      "expected": "left",
+      "3bit": {
+        "reply": "right",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "0ce2b51640b9c95f19617f03eabf40c3f0368589cc1ee1190b70966165ac184f",
+        "size": [
+          600,
+          400
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 0.2966510416008532,
+        "peak_mlx_gb": 2.390683672,
+        "correct": false,
+        "blank_reply": "Left",
+        "blank_correct": true
+      },
+      "4bit": {
+        "reply": "left",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "0ce2b51640b9c95f19617f03eabf40c3f0368589cc1ee1190b70966165ac184f",
+        "size": [
+          600,
+          400
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.30341341672465205,
+        "peak_mlx_gb": 2.605740056,
+        "correct": true,
+        "blank_reply": "right",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "rocket.jpg",
+      "category": "photo",
+      "sha256": "c2dd0de7c538df8d111e479619b129464d0269d0ae5fd18ca91d33a7fdfea95c",
+      "prompt": "What vehicle is on the launch pad? Reply with the answer only, no explanation.",
+      "expected": "rocket|space rocket",
+      "3bit": {
+        "reply": "Rocket",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "3d4435cc745752b7f9724df88c6e18817de3ce7e3d2d71c55f85f7831e68f197",
+        "size": [
+          640,
+          427
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 0.3191245417110622,
+        "peak_mlx_gb": 2.390683672,
+        "correct": true,
+        "blank_reply": "C-130 aircraft",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "rocket",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "3d4435cc745752b7f9724df88c6e18817de3ce7e3d2d71c55f85f7831e68f197",
+        "size": [
+          640,
+          427
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.3328922498039901,
+        "peak_mlx_gb": 2.605740056,
+        "correct": true,
+        "blank_reply": "rocket",
+        "blank_correct": true
+      }
+    },
+    {
+      "source": "rocket.jpg",
+      "category": "photo",
+      "sha256": "c2dd0de7c538df8d111e479619b129464d0269d0ae5fd18ca91d33a7fdfea95c",
+      "prompt": "How many tall lattice towers flank it? Give a digit. Reply with the answer only, no explanation.",
+      "expected": "4|four",
+      "3bit": {
+        "reply": "2",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "3d4435cc745752b7f9724df88c6e18817de3ce7e3d2d71c55f85f7831e68f197",
+        "size": [
+          640,
+          427
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 0.3413109169341624,
+        "peak_mlx_gb": 2.390683672,
+        "correct": false,
+        "blank_reply": "2",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "2",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "3d4435cc745752b7f9724df88c6e18817de3ce7e3d2d71c55f85f7831e68f197",
+        "size": [
+          640,
+          427
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.3366074590012431,
+        "peak_mlx_gb": 2.605740056,
+        "correct": false,
+        "blank_reply": "0",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "motorcycle_left.png",
+      "category": "photo",
+      "sha256": "db18e9c4157617403c3537a6ba355dfeafe9a7eabb6b9b94cb33f6525dd49179",
+      "prompt": "What type of vehicle is shown? Reply with the answer only, no explanation.",
+      "expected": "motorcycle|motorbike",
+      "3bit": {
+        "reply": "Motorcycle",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "ca829467c1d4f427da9c4862ba43829da6ac90afe1f75735e95dba9e3fd9620b",
+        "size": [
+          741,
+          500
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 0.4477649168111384,
+        "peak_mlx_gb": 2.485191938,
+        "correct": true,
+        "blank_reply": "SUV",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "motorcycle",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "ca829467c1d4f427da9c4862ba43829da6ac90afe1f75735e95dba9e3fd9620b",
+        "size": [
+          741,
+          500
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.4626051248051226,
+        "peak_mlx_gb": 2.697229862,
+        "correct": true,
+        "blank_reply": "car",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "motorcycle_left.png",
+      "category": "photo",
+      "sha256": "db18e9c4157617403c3537a6ba355dfeafe9a7eabb6b9b94cb33f6525dd49179",
+      "prompt": "Which way does the front wheel face, left or right? Reply with the answer only, no explanation.",
+      "expected": "right",
+      "3bit": {
+        "reply": "right",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "ca829467c1d4f427da9c4862ba43829da6ac90afe1f75735e95dba9e3fd9620b",
+        "size": [
+          741,
+          500
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 0.4378949170932174,
+        "peak_mlx_gb": 2.494033599,
+        "correct": true,
+        "blank_reply": "Right",
+        "blank_correct": true
+      },
+      "4bit": {
+        "reply": "right",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "ca829467c1d4f427da9c4862ba43829da6ac90afe1f75735e95dba9e3fd9620b",
+        "size": [
+          741,
+          500
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.4511789591051638,
+        "peak_mlx_gb": 2.706038915,
+        "correct": true,
+        "blank_reply": "right",
+        "blank_correct": true
+      }
+    },
+    {
+      "source": "coins.png",
+      "category": "photo",
+      "sha256": "f8d773fc9cfa6f4d8e5942dc34d0a0788fcaed2a4fefbbed0aef5398d7ef4cba",
+      "prompt": "How many coins are there in total? Give a number. Reply with the answer only, no explanation.",
+      "expected": "24|twenty four",
+      "3bit": {
+        "reply": "50",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "aaecc2ad43bd43e204f7ad01dc60494586ff80d42236c2db358c59b9be1f5427",
+        "size": [
+          384,
+          303
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 0.19129558419808745,
+        "peak_mlx_gb": 2.494033599,
+        "correct": false,
+        "blank_reply": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "28",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "aaecc2ad43bd43e204f7ad01dc60494586ff80d42236c2db358c59b9be1f5427",
+        "size": [
+          384,
+          303
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.18806545855477452,
+        "peak_mlx_gb": 2.706038915,
+        "correct": false,
+        "blank_reply": "0",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "coins.png",
+      "category": "photo",
+      "sha256": "f8d773fc9cfa6f4d8e5942dc34d0a0788fcaed2a4fefbbed0aef5398d7ef4cba",
+      "prompt": "How many horizontal rows of coins are there? Reply with the answer only, no explanation.",
+      "expected": "4|four",
+      "3bit": {
+        "reply": "5",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "aaecc2ad43bd43e204f7ad01dc60494586ff80d42236c2db358c59b9be1f5427",
+        "size": [
+          384,
+          303
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 0.18626325018703938,
+        "peak_mlx_gb": 2.494033599,
+        "correct": false,
+        "blank_reply": "2",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "5",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "aaecc2ad43bd43e204f7ad01dc60494586ff80d42236c2db358c59b9be1f5427",
+        "size": [
+          384,
+          303
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.18284233380109072,
+        "peak_mlx_gb": 2.706038915,
+        "correct": false,
+        "blank_reply": "0",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "brick.png",
+      "category": "photo",
+      "sha256": "7966caf324f6ba843118d98f7a07746d22f6a343430add0233eca5f6eaaa8fcf",
+      "prompt": "What material is arranged in a staggered pattern? Reply with the answer only, no explanation.",
+      "expected": "brick|bricks",
+      "3bit": {
+        "reply": "Brick",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "3501e216fb0968c378803347d3a13e3cc04021eaecc44b64c6528088c7ea0f64",
+        "size": [
+          512,
+          512
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 0.3186225420795381,
+        "peak_mlx_gb": 2.494033599,
+        "correct": true,
+        "blank_reply": "Corduroy fabric is arranged in a staggered pattern.",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "bricks",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "3501e216fb0968c378803347d3a13e3cc04021eaecc44b64c6528088c7ea0f64",
+        "size": [
+          512,
+          512
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.3263115002773702,
+        "peak_mlx_gb": 2.706038915,
+        "correct": true,
+        "blank_reply": "wood",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "brick.png",
+      "category": "photo",
+      "sha256": "7966caf324f6ba843118d98f7a07746d22f6a343430add0233eca5f6eaaa8fcf",
+      "prompt": "Do most long brick edges run vertically or horizontally? Reply with the answer only, no explanation.",
+      "expected": "vertically|vertical",
+      "3bit": {
+        "reply": "Vertically",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "3501e216fb0968c378803347d3a13e3cc04021eaecc44b64c6528088c7ea0f64",
+        "size": [
+          512,
+          512
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 0.32048129197210073,
+        "peak_mlx_gb": 2.494033599,
+        "correct": true,
+        "blank_reply": "Vertically",
+        "blank_correct": true
+      },
+      "4bit": {
+        "reply": "vertically",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "3501e216fb0968c378803347d3a13e3cc04021eaecc44b64c6528088c7ea0f64",
+        "size": [
+          512,
+          512
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.32050316594541073,
+        "peak_mlx_gb": 2.706038915,
+        "correct": true,
+        "blank_reply": "horizontally",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "grass.png",
+      "category": "photo",
+      "sha256": "b6b6022426b38936c43a4ac09635cd78af074e90f42ffa8227ac8b7452d39f89",
+      "prompt": "Which ground cover is visible, grass or sand? Reply with the answer only, no explanation.",
+      "expected": "grass",
+      "3bit": {
+        "reply": "grass",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "c7ca5c984d6b5a2787506e70a42bcac22b164b00e8e1cf9e06cf76b8110c5734",
+        "size": [
+          512,
+          512
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 0.320954583119601,
+        "peak_mlx_gb": 2.494033599,
+        "correct": true,
+        "blank_reply": "grass",
+        "blank_correct": true
+      },
+      "4bit": {
+        "reply": "grass",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "c7ca5c984d6b5a2787506e70a42bcac22b164b00e8e1cf9e06cf76b8110c5734",
+        "size": [
+          512,
+          512
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.3119947500526905,
+        "peak_mlx_gb": 2.706038915,
+        "correct": true,
+        "blank_reply": "grass",
+        "blank_correct": true
+      }
+    },
+    {
+      "source": "grass.png",
+      "category": "photo",
+      "sha256": "b6b6022426b38936c43a4ac09635cd78af074e90f42ffa8227ac8b7452d39f89",
+      "prompt": "Is the photograph in color or grayscale? Reply with the answer only, no explanation.",
+      "expected": "grayscale|greyscale|black and white",
+      "3bit": {
+        "reply": "Grayscale",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "c7ca5c984d6b5a2787506e70a42bcac22b164b00e8e1cf9e06cf76b8110c5734",
+        "size": [
+          512,
+          512
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 0.32619666680693626,
+        "peak_mlx_gb": 2.494033599,
+        "correct": true,
+        "blank_reply": "Grayscale",
+        "blank_correct": true
+      },
+      "4bit": {
+        "reply": "grayscale",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "c7ca5c984d6b5a2787506e70a42bcac22b164b00e8e1cf9e06cf76b8110c5734",
+        "size": [
+          512,
+          512
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.3157541248947382,
+        "peak_mlx_gb": 2.706038915,
+        "correct": true,
+        "blank_reply": "grayscale",
+        "blank_correct": true
+      }
+    },
+    {
+      "source": "hubble_deep_field.jpg",
+      "category": "photo",
+      "sha256": "3a19c5dd8a927a9334bb1229a6d63711b1c0c767fb27e2286e7c84a3e2c2f5f4",
+      "prompt": "Which scene is shown, outer space or a forest? Reply with the answer only, no explanation.",
+      "expected": "outer space|space",
+      "3bit": {
+        "reply": "Outer space",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "9a3ea9548188f81e63435188456e74de45a981ebeb791e265abe79a26d3b528b",
+        "size": [
+          1000,
+          872
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 1.260264459066093,
+        "peak_mlx_gb": 3.023735515,
+        "correct": true,
+        "blank_reply": "Outer space",
+        "blank_correct": true
+      },
+      "4bit": {
+        "reply": "outer space",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "9a3ea9548188f81e63435188456e74de45a981ebeb791e265abe79a26d3b528b",
+        "size": [
+          1000,
+          872
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 1.0438692499883473,
+        "peak_mlx_gb": 3.242871535,
+        "correct": true,
+        "blank_reply": "outer space",
+        "blank_correct": true
+      }
+    },
+    {
+      "source": "hubble_deep_field.jpg",
+      "category": "photo",
+      "sha256": "3a19c5dd8a927a9334bb1229a6d63711b1c0c767fb27e2286e7c84a3e2c2f5f4",
+      "prompt": "What color is the background? Reply with the answer only, no explanation.",
+      "expected": "black",
+      "3bit": {
+        "reply": "Black.",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "9a3ea9548188f81e63435188456e74de45a981ebeb791e265abe79a26d3b528b",
+        "size": [
+          1000,
+          872
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 1.0444472907111049,
+        "peak_mlx_gb": 3.023735515,
+        "correct": true,
+        "blank_reply": "White",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "black",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "9a3ea9548188f81e63435188456e74de45a981ebeb791e265abe79a26d3b528b",
+        "size": [
+          1000,
+          872
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.9996584998443723,
+        "peak_mlx_gb": 3.242871535,
+        "correct": true,
+        "blank_reply": "white",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "1040.png",
+      "category": "document",
+      "sha256": "c11a32b199c042fbf1a60f14167c05ee203c0f0c2b70f42ca92601f908da233c",
+      "prompt": "What form number is printed at the upper left? Reply with the answer only, no explanation.",
+      "expected": "1040",
+      "3bit": {
+        "reply": "1040",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "b04f13f13a9d3ba17912d137030fdcdf9f685f765e00a98aece335a6875f4400",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 2.0868118749931455,
+        "peak_mlx_gb": 3.027386869,
+        "correct": true,
+        "blank_reply": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "1040",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "b04f13f13a9d3ba17912d137030fdcdf9f685f765e00a98aece335a6875f4400",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 2.023153041023761,
+        "peak_mlx_gb": 3.242871535,
+        "correct": true,
+        "blank_reply": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "1040.png",
+      "category": "document",
+      "sha256": "c11a32b199c042fbf1a60f14167c05ee203c0f0c2b70f42ca92601f908da233c",
+      "prompt": "What tax year appears in large type? Reply with the answer only, no explanation.",
+      "expected": "2023",
+      "3bit": {
+        "reply": "2023",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "b04f13f13a9d3ba17912d137030fdcdf9f685f765e00a98aece335a6875f4400",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 2.0258111250586808,
+        "peak_mlx_gb": 3.027386869,
+        "correct": true,
+        "blank_reply": "2020",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "2023",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "b04f13f13a9d3ba17912d137030fdcdf9f685f765e00a98aece335a6875f4400",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 2.0758254169486463,
+        "peak_mlx_gb": 3.242871535,
+        "correct": true,
+        "blank_reply": "2023",
+        "blank_correct": true
+      }
+    },
+    {
+      "source": "1040.png",
+      "category": "document",
+      "sha256": "c11a32b199c042fbf1a60f14167c05ee203c0f0c2b70f42ca92601f908da233c",
+      "prompt": "What number labels the Adjusted gross income line? Reply with the answer only, no explanation.",
+      "expected": "11|line 11",
+      "3bit": {
+        "reply": "10",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "b04f13f13a9d3ba17912d137030fdcdf9f685f765e00a98aece335a6875f4400",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 2.0598503327928483,
+        "peak_mlx_gb": 3.027386869,
+        "correct": false,
+        "blank_reply": "15000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "11",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "b04f13f13a9d3ba17912d137030fdcdf9f685f765e00a98aece335a6875f4400",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 2.0042466251179576,
+        "peak_mlx_gb": 3.242871535,
+        "correct": true,
+        "blank_reply": "10",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "schedule.png",
+      "category": "document",
+      "sha256": "cb304b5efdd0e4562dd40669cf10d76f6d3f334c3f967d77a4ac7d382ede4036",
+      "prompt": "Which schedule letter is at the top left? Reply with the answer only, no explanation.",
+      "expected": "C|schedule C",
+      "3bit": {
+        "reply": "C",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "564dadd0466d232eb57d485ab142f2149ee9c351ed73ec87ca1d0bfd35357925",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 2.0099420831538737,
+        "peak_mlx_gb": 3.027386869,
+        "correct": true,
+        "blank_reply": "A1",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "C",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "564dadd0466d232eb57d485ab142f2149ee9c351ed73ec87ca1d0bfd35357925",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 2.244557708967477,
+        "peak_mlx_gb": 3.242871535,
+        "correct": true,
+        "blank_reply": "A",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "schedule.png",
+      "category": "document",
+      "sha256": "cb304b5efdd0e4562dd40669cf10d76f6d3f334c3f967d77a4ac7d382ede4036",
+      "prompt": "What two-digit attachment sequence number appears at the upper right? Reply with the answer only, no explanation.",
+      "expected": "09|9",
+      "3bit": {
+        "reply": "09",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "564dadd0466d232eb57d485ab142f2149ee9c351ed73ec87ca1d0bfd35357925",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 1.991087875328958,
+        "peak_mlx_gb": 3.029320215,
+        "correct": true,
+        "blank_reply": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "09",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "564dadd0466d232eb57d485ab142f2149ee9c351ed73ec87ca1d0bfd35357925",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 1.9977917922660708,
+        "peak_mlx_gb": 3.244376599,
+        "correct": true,
+        "blank_reply": "10",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "schedule.png",
+      "category": "document",
+      "sha256": "cb304b5efdd0e4562dd40669cf10d76f6d3f334c3f967d77a4ac7d382ede4036",
+      "prompt": "What is the heading of Part II? Reply with the answer only, no explanation.",
+      "expected": "expenses",
+      "3bit": {
+        "reply": "Business use of your home only",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "564dadd0466d232eb57d485ab142f2149ee9c351ed73ec87ca1d0bfd35357925",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 2.0112486253492534,
+        "peak_mlx_gb": 3.029320215,
+        "correct": false,
+        "blank_reply": "Part II: Introduction to the concept of the derivative and its applications.",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "Expenses",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "564dadd0466d232eb57d485ab142f2149ee9c351ed73ec87ca1d0bfd35357925",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 2.238485584035516,
+        "peak_mlx_gb": 3.244376599,
+        "correct": true,
+        "blank_reply": "Part II: The Role of the State in the Economy",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "w9.png",
+      "category": "document",
+      "sha256": "4d6c168c11e9f53c15686d7c262d1d38c03708b46772e4f42e4834c9ed1aa5dd",
+      "prompt": "What form identifier is at the top left? Reply with the answer only, no explanation.",
+      "expected": "W-9|W9",
+      "3bit": {
+        "reply": "W-9",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "550050f2f20d6bbbcb296f14fbe29daacd938cfe6d2abf65145a1d14fa4cd6d7",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 2.0351162920705974,
+        "peak_mlx_gb": 3.029320215,
+        "correct": true,
+        "blank_reply": "T1000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "W-9",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "550050f2f20d6bbbcb296f14fbe29daacd938cfe6d2abf65145a1d14fa4cd6d7",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 3.046481458004564,
+        "peak_mlx_gb": 3.244376599,
+        "correct": true,
+        "blank_reply": "12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "w9.png",
+      "category": "document",
+      "sha256": "4d6c168c11e9f53c15686d7c262d1d38c03708b46772e4f42e4834c9ed1aa5dd",
+      "prompt": "What month and year is the revision? Reply with the answer only, no explanation.",
+      "expected": "October 2018|Oct 2018|10-2018",
+      "3bit": {
+        "reply": "2018",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "550050f2f20d6bbbcb296f14fbe29daacd938cfe6d2abf65145a1d14fa4cd6d7",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 2.02201283397153,
+        "peak_mlx_gb": 3.029320215,
+        "correct": false,
+        "blank_reply": "2024年1月",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "October 2018",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "550050f2f20d6bbbcb296f14fbe29daacd938cfe6d2abf65145a1d14fa4cd6d7",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 2.9981278753839433,
+        "peak_mlx_gb": 3.244376599,
+        "correct": true,
+        "blank_reply": "2023年10月",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "w9.png",
+      "category": "document",
+      "sha256": "4d6c168c11e9f53c15686d7c262d1d38c03708b46772e4f42e4834c9ed1aa5dd",
+      "prompt": "What is the heading of Part II? Reply with the answer only, no explanation.",
+      "expected": "certification",
+      "3bit": {
+        "reply": "Certification",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "550050f2f20d6bbbcb296f14fbe29daacd938cfe6d2abf65145a1d14fa4cd6d7",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 2.001967541873455,
+        "peak_mlx_gb": 3.029320215,
+        "correct": true,
+        "blank_reply": "Part II: Introduction to the concept of the derivative and its applications.",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "Certification",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "550050f2f20d6bbbcb296f14fbe29daacd938cfe6d2abf65145a1d14fa4cd6d7",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 2.0687089171260595,
+        "peak_mlx_gb": 3.244376599,
+        "correct": true,
+        "blank_reply": "Part II: The Role of the State in the Economy",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "w4.png",
+      "category": "document",
+      "sha256": "5988e3c25ba77dede3087d97179043f9cce0736c3d79e409d9de6ff2b89bbee7",
+      "prompt": "What form identifier is at the upper left? Reply with the answer only, no explanation.",
+      "expected": "W-4|W4",
+      "3bit": {
+        "reply": "W-4",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "9984561c6a1463ce2ae28debaf1ecd8d955a1ea514e3e9eb1a6e197ae46f4477",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 1.9759789579547942,
+        "peak_mlx_gb": 3.029320215,
+        "correct": true,
+        "blank_reply": "C1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "W-4",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "9984561c6a1463ce2ae28debaf1ecd8d955a1ea514e3e9eb1a6e197ae46f4477",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 2.1078461250290275,
+        "peak_mlx_gb": 3.244376599,
+        "correct": true,
+        "blank_reply": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "w4.png",
+      "category": "document",
+      "sha256": "5988e3c25ba77dede3087d97179043f9cce0736c3d79e409d9de6ff2b89bbee7",
+      "prompt": "What year appears in large type? Reply with the answer only, no explanation.",
+      "expected": "2024",
+      "3bit": {
+        "reply": "2024",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "9984561c6a1463ce2ae28debaf1ecd8d955a1ea514e3e9eb1a6e197ae46f4477",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 1.9903579577803612,
+        "peak_mlx_gb": 3.029320215,
+        "correct": true,
+        "blank_reply": "1997",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "2024",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "9984561c6a1463ce2ae28debaf1ecd8d955a1ea514e3e9eb1a6e197ae46f4477",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 1.9958485839888453,
+        "peak_mlx_gb": 3.244376599,
+        "correct": true,
+        "blank_reply": "2023",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "w4.png",
+      "category": "document",
+      "sha256": "5988e3c25ba77dede3087d97179043f9cce0736c3d79e409d9de6ff2b89bbee7",
+      "prompt": "How many numbered steps are on the page? Reply with the answer only, no explanation.",
+      "expected": "5|five",
+      "3bit": {
+        "reply": "11",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "9984561c6a1463ce2ae28debaf1ecd8d955a1ea514e3e9eb1a6e197ae46f4477",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 2.060163041111082,
+        "peak_mlx_gb": 3.029320215,
+        "correct": false,
+        "blank_reply": "0",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "5",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "9984561c6a1463ce2ae28debaf1ecd8d955a1ea514e3e9eb1a6e197ae46f4477",
+        "size": [
+          1082,
+          1400
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 2.0183230000548065,
+        "peak_mlx_gb": 3.244376599,
+        "correct": true,
+        "blank_reply": "0",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "census.png",
+      "category": "document",
+      "sha256": "429d60c4f1a9bd5ea869430b7e015c7b21e33765c8745e18aaee91f560a1789e",
+      "prompt": "Which census year is in the logo? Reply with the answer only, no explanation.",
+      "expected": "2020",
+      "3bit": {
+        "reply": "2020",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "cd6c20f7d75b8a8fcc9a74c2bab8855bd8de745adcd6415dd6a48a4c6b39ca23",
+        "size": [
+          906,
+          1400
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 1.5745692499913275,
+        "peak_mlx_gb": 3.060083563,
+        "correct": true,
+        "blank_reply": "1990",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "2020",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "cd6c20f7d75b8a8fcc9a74c2bab8855bd8de745adcd6415dd6a48a4c6b39ca23",
+        "size": [
+          906,
+          1400
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 1.5807683328166604,
+        "peak_mlx_gb": 3.259673451,
+        "correct": true,
+        "blank_reply": "2020",
+        "blank_correct": true
+      }
+    },
+    {
+      "source": "census.png",
+      "category": "document",
+      "sha256": "429d60c4f1a9bd5ea869430b7e015c7b21e33765c8745e18aaee91f560a1789e",
+      "prompt": "What two words form the diagonal watermark? Reply with the answer only, no explanation.",
+      "expected": "informational copy",
+      "3bit": {
+        "reply": "Census, 2020",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "cd6c20f7d75b8a8fcc9a74c2bab8855bd8de745adcd6415dd6a48a4c6b39ca23",
+        "size": [
+          906,
+          1400
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 1.6347822910174727,
+        "peak_mlx_gb": 3.060083563,
+        "correct": false,
+        "blank_reply": "Safeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard\nSafeguard",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "INTERNATIONAL COPY",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "cd6c20f7d75b8a8fcc9a74c2bab8855bd8de745adcd6415dd6a48a4c6b39ca23",
+        "size": [
+          906,
+          1400
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 1.599274749867618,
+        "peak_mlx_gb": 3.259673451,
+        "correct": false,
+        "blank_reply": "The two words that form the diagonal watermark are \"TREND\" and \"TREND\".",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "census.png",
+      "category": "document",
+      "sha256": "429d60c4f1a9bd5ea869430b7e015c7b21e33765c8745e18aaee91f560a1789e",
+      "prompt": "What is the day and month of the date in question 1? Reply with the answer only, no explanation.",
+      "expected": "April 1|1 April|April 1st|1st April",
+      "3bit": {
+        "reply": "April 1, 2020",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "cd6c20f7d75b8a8fcc9a74c2bab8855bd8de745adcd6415dd6a48a4c6b39ca23",
+        "size": [
+          906,
+          1400
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 1.6121403747238219,
+        "peak_mlx_gb": 3.065343001,
+        "correct": false,
+        "blank_reply": "October 15th, 2023",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "April 1, 2020",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "cd6c20f7d75b8a8fcc9a74c2bab8855bd8de745adcd6415dd6a48a4c6b39ca23",
+        "size": [
+          906,
+          1400
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 1.6714114998467267,
+        "peak_mlx_gb": 3.264867353,
+        "correct": false,
+        "blank_reply": "11月11日",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "page.png",
+      "category": "document",
+      "sha256": "341a6f0a61557662b02734a9b6e56ec33a915b2c41886b97509dedf2a43b47a3",
+      "prompt": "Transcribe the heading. Reply with the answer only, no explanation.",
+      "expected": "Region-based segmentation",
+      "3bit": {
+        "reply": "Region-based segmentation",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "ec733fa2c40866580dddaeba150133b831d35bc25bef98e24b7b8ce2557ed37a",
+        "size": [
+          384,
+          191
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 0.14727687509730458,
+        "peak_mlx_gb": 3.065343001,
+        "correct": true,
+        "blank_reply": "The heading is: \"The Art of Tiling: A Guide to Tiling Patterns and Tiling Patterns.\"",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "Region-based segmentation",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "ec733fa2c40866580dddaeba150133b831d35bc25bef98e24b7b8ce2557ed37a",
+        "size": [
+          384,
+          191
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.14693341590464115,
+        "peak_mlx_gb": 3.264867353,
+        "correct": true,
+        "blank_reply": "The image is blank, so there is no content to transcribe.",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "page.png",
+      "category": "document",
+      "sha256": "341a6f0a61557662b02734a9b6e56ec33a915b2c41886b97509dedf2a43b47a3",
+      "prompt": "What objects does the first sentence mention alongside the background? Reply with the answer only, no explanation.",
+      "expected": "coins|the coins",
+      "3bit": {
+        "reply": "Markers of the coins and the background.",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "ec733fa2c40866580dddaeba150133b831d35bc25bef98e24b7b8ce2557ed37a",
+        "size": [
+          384,
+          191
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 0.1953932922333479,
+        "peak_mlx_gb": 3.065343001,
+        "correct": false,
+        "blank_reply": "The first sentence mentions the background and the following objects: the background, the background, and the background.",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "coins",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "ec733fa2c40866580dddaeba150133b831d35bc25bef98e24b7b8ce2557ed37a",
+        "size": [
+          384,
+          191
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.14794841688126326,
+        "peak_mlx_gb": 3.264867353,
+        "correct": true,
+        "blank_reply": "background, white, black, red, blue, green, yellow, orange, purple, pink, brown, gray, silver, gold, silver, black, white, red, blue, green, yellow, orange, purple, pink, brown, gray, silver, gold, silver, black, white, red, blue, green, yellow, orange, purple, pink, brown, gray, silver, gold, silver, black, white, red, blue, green, yellow, orange, purple, pink, brown, gray, silver, gold, silver, black, white, red, blue, green, yellow, orange,",
+        "blank_correct": false
+      }
+    },
+    {
+      "source": "page.png",
+      "category": "document",
+      "sha256": "341a6f0a61557662b02734a9b6e56ec33a915b2c41886b97509dedf2a43b47a3",
+      "prompt": "What Python library alias appears after the equals sign at the bottom? Reply with the answer only, no explanation.",
+      "expected": "np",
+      "3bit": {
+        "reply": "np.zeros_like(coins)",
+        "spatial": false,
+        "revision": "8446e78c2ba4b453491e7507ea1cafd5cd678707",
+        "adapter_sha256": "98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb",
+        "pixels_sha256": "ec733fa2c40866580dddaeba150133b831d35bc25bef98e24b7b8ce2557ed37a",
+        "size": [
+          384,
+          191
+        ],
+        "load_s": 0.9508139998652041,
+        "seconds": 0.18702529231086373,
+        "peak_mlx_gb": 3.065343001,
+        "correct": false,
+        "blank_reply": "Pandas as pd, NumPy as np, and SciPy as scipy.",
+        "blank_correct": false
+      },
+      "4bit": {
+        "reply": "np",
+        "spatial": false,
+        "revision": "9c4f5209e57b31f4b9dfba735de3fb983739c9cc",
+        "adapter_sha256": "e024cbdfb9f482629ee100a4337ad6dd7c357a973d6393c40cbe29ff779be661",
+        "pixels_sha256": "ec733fa2c40866580dddaeba150133b831d35bc25bef98e24b7b8ce2557ed37a",
+        "size": [
+          384,
+          191
+        ],
+        "load_s": 0.8187635000795126,
+        "seconds": 0.15633104089647532,
+        "peak_mlx_gb": 3.264867353,
+        "correct": true,
+        "blank_reply": "matplotlib.pyplot",
+        "blank_correct": false
+      }
+    }
+  ]
+}

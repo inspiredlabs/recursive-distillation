@@ -3,8 +3,8 @@ url: https://github.com/ArmDeveloperEcosystem/arm-learning-paths/pull/4197
 status: work-in-progress
 ---
 
-# Arm Learning Path draft
+# Recursive Distillation
 
-`content/learning-paths/laptops-and-desktops/recursive-distillation/` follows the [Arm Learning Paths Hugo layout](https://learn.arm.com/learning-paths/cross-platform/_example-learning-path/write-1-init/). Copy this directory into a fork of [`ArmDeveloperEcosystem/arm-learning-paths`](https://github.com/ArmDeveloperEcosystem/arm-learning-paths), add the author to `assets/contributors.csv`, run `hugo server`, and submit a pull request for review. Arm publishes the path after maintainers merge it. The local source is a draft until then.
+[Arm pull request #4197](https://github.com/ArmDeveloperEcosystem/arm-learning-paths/pull/4197) is the draft submitted for review. The [overview](content/learning-paths/laptops-and-desktops/recursive-distillation/_index.md) and [Validating the Method](content/learning-paths/laptops-and-desktops/recursive-distillation/validating-the-method.md) mirror the Hugo sources on the contribution branch.
 
-The source records only reproducible public-model steps and the measured text gate. Keep machine-local adapter paths and model weights outside the contribution.
+The chapter shows how to check the published replies with Python, train a successor on an Apple silicon Mac, and decide whether the lower-precision model fits the workload. The [evidence](../docs/VISION_REAL.md) includes the scoring rule and the application checks. Model weights, adapters and the local arm-bricks checkout are separate.

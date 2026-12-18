@@ -1,0 +1,126 @@
+[
+  [
+    "astronaut.png",
+    "What color is the suit?",
+    "orange",
+    "Which side of the image shows a flag? Left or right?",
+    "left"
+  ],
+  [
+    "camera.png",
+    "What device is the person looking through?",
+    "camera",
+    "What supports the camera?",
+    "tripod"
+  ],
+  [
+    "chelsea.png",
+    "What animal is shown?",
+    "cat",
+    "How many of its eyes are visible? Give a digit.",
+    "2|two"
+  ],
+  [
+    "coffee.png",
+    "What utensil is on the saucer?",
+    "spoon|teaspoon",
+    "Is the handle on the left or right of the cup?",
+    "left"
+  ],
+  [
+    "rocket.jpg",
+    "What vehicle is on the launch pad?",
+    "rocket|space rocket",
+    "How many tall lattice towers flank it? Give a digit.",
+    "4|four"
+  ],
+  [
+    "motorcycle_left.png",
+    "What type of vehicle is shown?",
+    "motorcycle|motorbike",
+    "Which way does the front wheel face, left or right?",
+    "right"
+  ],
+  [
+    "coins.png",
+    "How many coins are there in total? Give a number.",
+    "24|twenty four",
+    "How many horizontal rows of coins are there?",
+    "4|four"
+  ],
+  [
+    "brick.png",
+    "What material is arranged in a staggered pattern?",
+    "brick|bricks",
+    "Do most long brick edges run vertically or horizontally?",
+    "vertically|vertical"
+  ],
+  [
+    "grass.png",
+    "Which ground cover is visible, grass or sand?",
+    "grass",
+    "Is the photograph in color or grayscale?",
+    "grayscale|greyscale|black and white"
+  ],
+  [
+    "hubble_deep_field.jpg",
+    "Which scene is shown, outer space or a forest?",
+    "outer space|space",
+    "What color is the background?",
+    "black"
+  ],
+  [
+    "1040.png",
+    "What form number is printed at the upper left?",
+    "1040",
+    "What tax year appears in large type?",
+    "2023",
+    "What number labels the Adjusted gross income line?",
+    "11|line 11"
+  ],
+  [
+    "schedule.png",
+    "Which schedule letter is at the top left?",
+    "C|schedule C",
+    "What two-digit attachment sequence number appears at the upper right?",
+    "09|9",
+    "What is the heading of Part II?",
+    "expenses"
+  ],
+  [
+    "w9.png",
+    "What form identifier is at the top left?",
+    "W-9|W9",
+    "What month and year is the revision?",
+    "October 2018|Oct 2018|10-2018",
+    "What is the heading of Part II?",
+    "certification"
+  ],
+  [
+    "w4.png",
+    "What form identifier is at the upper left?",
+    "W-4|W4",
+    "What year appears in large type?",
+    "2024",
+    "How many numbered steps are on the page?",
+    "5|five"
+  ],
+  [
+    "census.png",
+    "Which census year is in the logo?",
+    "2020",
+    "What two words form the diagonal watermark?",
+    "informational copy",
+    "What is the day and month of the date in question 1?",
+    "April 1|1 April|April 1st|1st April"
+  ],
+  [
+    "page.png",
+    "Transcribe the heading.",
+    "Region-based segmentation",
+    "What objects does the first sentence mention alongside the background?",
+    "coins|the coins",
+    "What Python library alias appears after the equals sign at the bottom?",
+    "np"
+  ]
+]

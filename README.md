@@ -6,15 +6,29 @@ arm_learning_path: https://github.com/ArmDeveloperEcosystem/arm-learning-paths/p
 
 # Recursive Distillation
 
-On an M4 Mac, a 19 MiB adapter lowered Qwen3-VL-2B 3-bit's held-out text perplexity from 16.485 to 15.469, but did **not** fix two image-reading errors. An [image-conditioned OCR pilot](docs/VISION_PILOT.md) improved a 32-image confirmation score from 14/32 to 29/32, with a text regression. A [text-replay follow-up](docs/VISION_REPLAY.md) kept 29/32 while lowering perplexity to **14.664**. A pinned 8-bit teacher was checked in a matched ablation; its logits did not improve this result. [Validating the Method](docs/VALIDATION.md) records the sequence.
+Which model would you trust to find a line on a tax form? Both Qwen3-VL-2B models read the year on the 2023 Form 1040. Asked for the line labelled *Adjusted gross income*, the adapted 3-bit model answered **10**. The adapted 4-bit model found **11**.
 
-- [`templates/distil-into.json`](templates/distil-into.json) adapts Disk SI's public **Distil Into…** template API: inspect first, show an editable plan, and execute only after a separate confirmation.
-- [`docs/WORKFLOW.md`](docs/WORKFLOW.md) defines the gate and rollback for a new project.
-- [`scripts/train_kd.py`](scripts/train_kd.py) is the bounded MLX pilot. Pass explicit training and held-out directories; it writes only to the requested output directory.
-- [`scripts/eval_perplexity.py`](scripts/eval_perplexity.py) scores the same held-out token windows with an explicit corpus path.
-- [`scripts/eval_vision.py`](scripts/eval_vision.py) exercises image input with paired color, position, OCR, and counting fixtures; [raw replies](evidence/vision-smoke-2026-12-17.json) remain reviewable.
-- [`scripts/vision_pilot.py`](scripts/vision_pilot.py) generates disjoint OCR images, trains a bounded image-supervised or teacher-guided 3-bit LoRA, and evaluates it; [the pilot record](docs/VISION_PILOT.md) includes ablations and raw held-out outputs.
-- [`scripts/train_vision_replay.py`](scripts/train_vision_replay.py) mixes verified image answers with training-only text replay; [the follow-up record](docs/VISION_REPLAY.md) compares pinned 8-bit teacher logits with a no-teacher control.
-- [`arm-learning-path/`](arm-learning-path/) contains a draft in Arm Learning Paths' Hugo format for contribution to `learn.arm.com`.
+**Keep 4-bit for documents.** On this M4 Mac, the smaller base saves about 205 MiB if it replaces the larger one. Six of the seven answers separating the two models came from document pages.
 
-Model weights and trained adapters belong in a cache or artifact store, not Git. The 8-bit teacher used for validation was removed after an offline recheck; the 4-bit and 3-bit bases remain available.
+| Measured on the same inputs | 3-bit with text replay | 4-bit generation 2 |
+| --- | ---: | ---: |
+| Base checkpoint on disk | 1.474 GiB | 1.675 GiB |
+| Held-out text perplexity, lower is better | 14.664 | 12.703 |
+| Photographs | 15/20 | 16/20 |
+| Documents | 10/18 | 16/18 |
+| All image questions | **25/38** | **32/38** |
+| Peak MLX allocation during the image run | 3.07 GB | 3.26 GB |
+
+The two adapters have different training histories. These figures compare the configurations tested on 16 images. Both checkpoints remain available for comparison.
+
+## Try it
+
+- [Check the answers](docs/VISION_REAL.md#rescore-the-saved-answers) with Python 3. No model download is needed.
+- [Follow the Arm Learning Path](arm-learning-path/content/learning-paths/laptops-and-desktops/recursive-distillation/validating-the-method.md) to train a successor, test it against its predecessor and decide whether to switch.
+- [Run the local application check](docs/VISION_REAL.md#test-the-local-application) if you have the arm-bricks latency lab and trained adapters. The app and weights are separate from this repository.
+
+## What improved the smaller model?
+
+Training on known image answers fixed many printed codes. Mixing training text back into each update recovered text quality. Adding the 8-bit teacher's probabilities cost more memory and gave one fewer correct answer on the repeated 32-code check. The [validation record](docs/VALIDATION.md) separates those experiments from the [specialized letter–digit reader](docs/VISION_SPATIAL.md).
+
+For a new project, start with the [Disk SI workflow](docs/WORKFLOW.md) and its [Distil Into… template](templates/distil-into.json). The [research handoff](docs/handoff.md) records which ideas have already been tested.

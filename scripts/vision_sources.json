@@ -1,0 +1,18 @@
+{
+  "astronaut.png": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.24.0/skimage/data/astronaut.png",
+  "camera.png": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.24.0/skimage/data/camera.png",
+  "chelsea.png": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.24.0/skimage/data/chelsea.png",
+  "coffee.png": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.24.0/skimage/data/coffee.png",
+  "rocket.jpg": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.24.0/skimage/data/rocket.jpg",
+  "motorcycle_left.png": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.24.0/skimage/data/motorcycle_left.png",
+  "coins.png": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.24.0/skimage/data/coins.png",
+  "brick.png": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.24.0/skimage/data/brick.png",
+  "grass.png": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.24.0/skimage/data/grass.png",
+  "hubble_deep_field.jpg": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.24.0/skimage/data/hubble_deep_field.jpg",
+  "page.png": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.24.0/skimage/data/page.png",
+  "1040.pdf": "https://www.irs.gov/pub/irs-prior/f1040--2023.pdf",
+  "schedule.pdf": "https://www.irs.gov/pub/irs-prior/f1040sc--2023.pdf",
+  "w9.pdf": "https://www.irs.gov/pub/irs-prior/fw9--2018.pdf",
+  "w4.pdf": "https://www.irs.gov/pub/irs-prior/fw4--2024.pdf",
+  "census.pdf": "https://www2.census.gov/programs-surveys/decennial/2020/technical-documentation/questionnaires-and-instructions/questionnaires/2020-informational-questionnaire.pdf"
+}

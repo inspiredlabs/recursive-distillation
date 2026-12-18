@@ -37,11 +37,7 @@ After choosing the supervised 32-step adapter, we generated an **untouched confi
 
 ## Decision and limits
 
-Keep the **supervised 32-step adapter** as the OCR experiment winner (`adapters.safetensors` SHA-256 `590f3ada22eb5c325bed700a41c3cd511c71a5f228562a2477393aa61c7036ab`). Do **not** switch the application default yet: text perplexity increased **3.06%**, from 15.469 to 15.943; printed synthetic codes are narrow; photographs, documents, and the complete application's image path remain untested. The KD adapter nearly preserved text perplexity (+0.24%) but answered only 25/32 and still missed `A7` on the earlier diagnostic. Neither adapter changes the quantized base size.
-
-A later [text-replay follow-up](VISION_REPLAY.md) preserved the OCR result while improving text perplexity. It also tested a pinned 8-bit teacher and found that its logits did not beat the matched no-teacher control on these images.
-
-Next, predeclare separate text, OCR, photograph, and application gates on a larger representative set. Train with verified ground-truth image answers; include text replay or another retention constraint if text quality is essential. Try Switch-KD's visual switch or DBiLD only against these simpler controls, with a trainable visual path and a matched compute budget.
+The 32-step supervised adapter improved the confirmation score from 14/32 to 29/32. Its text perplexity rose from 15.469 to 15.943. The [replay experiment](VISION_REPLAY.md) retained 29/32 and brought perplexity down to 14.664. That later adapter represented 3-bit in the [photograph and document comparison](VISION_REAL.md).
 
 ## Reproduce
 

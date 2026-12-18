@@ -30,7 +30,7 @@ Both new adapters scored **8/8 content answers** on the original eight-image dia
 
 ## Decision
 
-The **gold-image + text-replay** adapter is the stronger local candidate (SHA-256 `98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb`). It improves the previous adapter's design-text perplexity by **5.20%** while raising confirmation OCR from **14/32 to 29/32**. The requested 8-bit-teacher candidate also improved both over the previous adapter, but **did not outperform the matched no-teacher control**. Keep both adapters in `.cache` for review; do not change the application default until photographs, documents, and the actual image-input application path pass predeclared checks. The 8-bit base is again cached and occupies approximately **2.5 GiB** of shared Hugging Face blob storage.
+The **gold-image + text-replay** adapter is the stronger local candidate (SHA-256 `98cd35e06d72cfa1d239e477dc311837943d51cbb67fc243c76060b6c84062eb`). It improves the previous adapter's design-text perplexity by **5.20%** while raising confirmation OCR from **14/32 to 29/32**. The requested 8-bit-teacher candidate also improved both over the previous adapter, but **did not outperform the matched no-teacher control**. The [token-level tests](VISION_GATE.md) examined the teacher’s effect on each loss. The [application comparison](VISION_REAL.md) used the replay adapter without teacher logits and retained 4-bit for documents.
 
 ## Reproduce
 
