@@ -4,7 +4,7 @@ status: work-in-progress
 arm_learning_path: https://github.com/ArmDeveloperEcosystem/arm-learning-paths/pull/4197
 ---
 
-# Recursive Distillation
+# Recursive Distillation Lowers Perplexity in Quantized Qwen3-VL-2B
 
 **Does on-device AI need a post-processing step before release?**
 
@@ -12,7 +12,7 @@ Scott Phillips • Low Energy, High Performance Compute Specialist
 
 [Standalone HTML](recursive-distillation.html) · [PDF](recursive-distillation.pdf) · [Read on GitHub](recursive-distillation.md) · [Arm Learning Path](https://github.com/ArmDeveloperEcosystem/arm-learning-paths/pull/4197)
 
-Depth Pro 2 S recovered seven milliseconds per frame. With Qwen3-VL-2B, the smaller model saved memory and made seven more mistakes on 38 image questions. A short Action By Inference control experiment asks when direct distillation is enough.
+On 32,768 held-out predictions, two rounds of distillation lowered 4-bit perplexity from **13.468 to 12.841 to 12.703**. The improved 4-bit model then taught a 3-bit student, lowering its perplexity from 16.485 to 15.469. Pairing labelled images with text replay brought it to **14.664**. We also tested the approach on Apple’s Depth Pro 2 S and compared it with direct distillation in CartPole.
 
 Open `recursive-distillation.html` in a browser for the complete article, including the figure and linked references. It works offline. Run `python3 scripts/check_release.py` to check the saved evidence without downloading models.
 

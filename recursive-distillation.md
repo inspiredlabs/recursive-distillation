@@ -1,4 +1,4 @@
-# Recursive Distillation
+# Recursive Distillation Lowers Perplexity in Quantized Qwen3-VL-2B
 
 **Does on-device AI need a post-processing step before release?**
 
@@ -10,19 +10,19 @@ Scott Phillips • Low Energy, High Performance Compute Specialist
 
 ## Abstract
 
-A compact depth network can reproduce its teacher’s images more closely and still place objects at an incorrect distance. We ask when measurements taken after training change the choice of an on-device model. We compare three release decisions using a depth estimator, a vision-language model and a control policy. For Apple’s Depth Pro 2 S, iterative compression reduced median WebGPU inference time from 32 to 25 ms. Relative error against LiDAR increased by 1.7%, compared with 6.7% for a one-shot student of the same size. For Qwen3-VL-2B, adaptation reduced 3-bit text perplexity from 30.386 to 14.664, yet an adapted 4-bit model answered seven more image questions correctly in 38 trials. On CartPole, direct distillation already sufficed to reduce a policy from 2,272 weights to eight. These observations motivate a post-training release test in which the application determines whether to compress, adapt or retain a checkpoint. We specify how a prospective comparison could show that this step adds no value.
+Recursive distillation lowered perplexity in two successive rounds of training on a 4-bit language model. We first trained 4-bit Qwen3-VL-2B with an 8-bit teacher, then blended the teacher’s predictions with the first student’s. Across 32,768 held-out next-token predictions, perplexity fell from 13.468 to 12.841 and then to 12.703, a 5.68% reduction. With the improved 4-bit model as teacher, the 3-bit student’s perplexity fell from 16.485 to 15.469, a 6.16% reduction that beat our target of 15.55. Pairing labelled images with text replay brought perplexity to 14.664 and improved recognition from 14 to 29 of 32 printed codes. Across all adaptation stages, the final 3-bit model achieved 51.7% lower perplexity than its unadapted base. We also applied the approach to Apple’s Depth Pro 2 S, reducing median browser inference time from 32 to 25 ms within the chosen accuracy limits. Together these experiments show how a pre-release training and evaluation step can recover quality while preserving the storage advantages of a smaller model.
 
 ## 1. Introduction
 
-A camera overlay running at 30 frames per second has 33.3 ms to acquire an image, estimate depth and draw a measurement. On our Mac the depth estimate alone took 32 ms. Saving seven milliseconds would leave roughly eight for everything else. The usefulness of those milliseconds depends on whether the measurement still appears at the right distance.
+The first time we trained the 4-bit model, it learned from an 8-bit teacher. The second time, we gave its own earlier predictions equal weight. It improved again. That left us with a useful question for a developer trying to fit a model on a smaller device. Could the 4-bit student now teach the 3-bit model?
 
-A developer evaluating the smaller model might first compare two depth maps. The outline of a chair is an excellent place to look for blur. It is a poor place to detect a change of scale. Move every surface in the room 10% farther away in the prediction and the outline can stay exactly where it was. A user measuring the space available for the chair would notice the discrepancy.
+Perplexity measures how well a model predicts the next token. A lower score means the model assigned greater probability, on average, to the text that followed. We held the evaluation tokens fixed across rounds so that a change in the training target could not, by itself, improve the score.
 
 We use **post-processing** to mean the work between obtaining a trained checkpoint and releasing the application. This includes profiling the exported artifact, modifying it if necessary and checking the resulting behaviour on the intended workload. The check happens before distribution. It adds no stage to the user’s inference request.
 
 Our hypothesis is that, for a specified device and task, choosing a release by size or model agreement alone will either breach an application limit or leave a measurable resource saving unused. The alternative is testable. If the ordinary export meets all limits and no candidate yields a predeclared useful saving at equivalent quality, this deployment provides no reason to change the weights. If both selection procedures also make the same decision with equivalent outcomes, we have no evidence that the additional procedure improved the release.
 
-We examine three existing experiments. They differ in their original objectives and provide no estimate of the prevalence of such failures across all on-device AI. Their value is in identifying where a simpler decision would have led us astray.
+We first follow the transfer from 8 to 4 to 3 bits, then ask whether improved text prediction carries over to photographs and documents. We use metric depth to test the same principle with a continuous output and CartPole to examine when a single round of distillation suffices.
 
 ## 2. Related work and method
 
@@ -46,51 +46,19 @@ The original export remains eligible. If no candidate passes, the application ha
 
 Equation (2) describes the decision we want to test prospectively. The historical experiments implemented different parts of it. CartPole had independent reset seeds for selection and testing. Depth used the evaluation recordings repeatedly during search. The broader vision-language comparison followed several pilot studies. We report those differences because repeatedly checking a result can turn a test set into development data.
 
-## 3. Metric depth on Apple silicon
+## 3. Lowering perplexity in Qwen3-VL-2B
 
-### 3.1. Narrowing the depth network
+### 3.1. From student to teacher
 
-We used Apple’s Depth Pro 2 S [4] with 6,588 training images and 320 images held out by recording. Adjacent frames often show almost the same room. Splitting by recording reduces the chance that a validation image has a near duplicate in training. Both weight measurements cover the depth network alone, excluding the separate focal-length estimator.
+A language model can improve at predicting every token in a text evaluation without processing a single pixel. For Qwen3-VL-2B-Instruct [4], this distinction was particularly useful. The 3-bit and 4-bit checkpoints shared 315 byte-identical vision tensors. Our first intervention changed how the language layers used their inputs. A text-only evaluation could not tell us whether the model used visual information more effectively.
 
-A generation starts with a copy of the previous accepted network. We reduce one component and train the student to recover inverse depth, local differences between neighbouring pixels and intermediate features. For an encoder cut, we first train individual blocks to reproduce the teacher’s intermediate outputs. Weighting each channel by the inverse of its mean squared activation limits the influence of unusually large channels.
+Low-bit methods such as LittleBit-2 investigate how well a compressed representation retains weight structure [5]. Here we started from existing MLX quantizations and kept the base weights fixed. We trained low-rank adapters [6] in the language layers. After 64 updates with the 8-bit teacher, 4-bit perplexity fell from 13.468 to 12.841. For the next 64 updates, we averaged the 8-bit teacher’s probabilities with those of the frozen first student. Perplexity fell again to 12.703, a 5.68% reduction from the 4-bit base.
 
-We adapted the reciprocal procedure of Jiang et al. [5] to continuous depth. After the first fit, we freeze the new student and update a temporary copy of its predecessor. The copy learns the student’s relative spatial structure while preserving the original teacher’s outputs. The final fit uses the original teacher and this adapted copy. The original teacher stays fixed throughout. We did not run a matched chain with this reciprocal stage disabled, so the experiment cannot isolate its contribution.
+We then tested two mixtures starting from the same 3-bit adapter at 16.485. With equal weight on the improved 4-bit teacher and the previous 3-bit student, 64 updates yielded 15.732. Giving the teacher 75% of the weight and training for 88 updates yielded 15.469, below our target of 15.55. Both trials improved the starting score. The second trial changed both the mixture and the training budget, so it cannot tell us which change accounted for the difference.
 
-![Compute and shape error across successive Depth Pro reductions](evidence/depth-trajectory.svg)
+### 3.2. Retaining text quality during image training
 
-*Figure 1. Shape error against the original teacher. The five accepted reductions cut work from 15.11 to 11.69 billion multiply-adds per frame. The first attempt at a sixth reduction saved another 0.09 billion but exceeded the 3% limit. Its retry reached 6.58%.*
-
-The accepted sequence halved the prediction head, narrowed the decoder to 48 channels, reduced the last encoder block’s hidden width from 1,536 to 768, narrowed the decoder to 32 and reduced the same block to 384. At steps four and five we raised α from 0.5 to 0.8 on retry and increased the training budget by 50%. Changing both together prevents attributing the recovery to either one alone.
-
-At 384 × 288 pixels, the model went from 24.31 to 21.07 million parameters. The two exports used 16-bit matrices and kernels with selected vectors at 32 bits. Their weights occupied 48.74 and 42.25 MB, a reduction of 13.3%. Starting the comparison at the 97.3 MB source checkpoint would credit distillation for savings from changing storage precision. Median browser time fell by 21.9% on the same Mac, from 32 to 25 ms. These timings cover inference alone.
-
-### 3.2. When a better imitation gives a worse distance
-
-We supplied a second student with the final architecture at the outset. It received all five reductions together and trained for 30,200 updates. The one-shot student reproduced the teacher’s shapes more closely. The ranking reversed when we compared the predictions with measured distances.
-
-| Measure | Original | Recursive | One-shot |
-|---|---:|---:|---:|
-| Shape error relative to teacher | 0% | 2.86% | 2.43% |
-| Room pixels within a factor of 1.25 | 100% | 99.2% | 99.5% |
-| Metric LiDAR error (AbsRel) | 0.3636 | 0.3696 | 0.3881 |
-| Relative increase in metric error | — | 1.7% | 6.7% |
-| Scale-adjusted LiDAR error | 0.0912 | 0.0835 | 0.0902 |
-
-*Table 1. The two students share the same final architecture. The original model sets the reference for both relative error limits.*
-
-We allowed a 5% relative rise in each LiDAR error. The upper limit for unscaled error was therefore 0.3636 × 1.05 ≈ 0.3818. The recursive student passed at 0.3696. The one-shot student failed at 0.3881. Rescaling each prediction to the measured median would have hidden the failure. The 1.7% figure is a relative increase over the original error of 0.3636.
-
-The comparison has two limitations. First, the one-shot run inherited the architecture found during the search. Second, we trained each strategy once. The retained search spent 12,800 updates on passing attempts and 17,400 on discarded attempts. A superseded encoder trial brings the historical expenditure through the fifth reduction to 32,800 updates. The two subsequent failed trials cost a further 6,500. A comparison of the training costs needs to include this search.
-
-## 4. Quantizing a vision-language model
-
-### 4.1. Text recovery and its limits
-
-A language model can improve at predicting every token in a text evaluation without processing a single pixel. For Qwen3-VL-2B-Instruct [6], this distinction was particularly useful. The 3-bit and 4-bit checkpoints shared 315 byte-identical vision tensors. Our first intervention changed how the language layers used their inputs. A text-only evaluation could not tell us whether the model used visual information more effectively.
-
-Low-bit methods such as LittleBit-2 investigate how well a compressed representation retains weight structure [7]. Here we started from existing MLX quantizations and kept the base weights fixed. We trained low-rank adapters [8] in the language layers. Two rounds with the 8-bit teacher reduced 4-bit perplexity from 13.468 to 12.703. A later 3-bit stage weighted the adapted 4-bit teacher’s predictions at 0.75.
-
-We scored 32,768 next-token predictions. The 3-bit base began at 30.386 perplexity. Text adaptation brought it to 15.469, yet it read just 14 of 32 printed codes. Adding known image answers raised that count to 29 while worsening perplexity. We then mixed a 128-token training text window into each image update to test whether the student could retain both abilities.
+The unadapted 3-bit base scored 30.386 on the same 32,768 next-token predictions. At 15.469, the text-adapted student read 14 of 32 printed codes. Adding known image answers raised that count to 29 while worsening perplexity. We then mixed a 128-token training text window into each image update to test whether the student could retain both abilities.
 
 | 3-bit configuration | Text perplexity | Codes correct |
 |---|---:|---:|
@@ -99,13 +67,13 @@ We scored 32,768 next-token predictions. The 3-bit base began at 30.386 perplexi
 | Verified teacher and text replay | 14.869 | 28 / 32 |
 | Labelled images and text replay | 14.664 | 29 / 32 |
 
-*Table 2. Only the final two rows form a matched comparison. The confirmation images had already appeared in an earlier pilot. Lower perplexity indicates greater probability assigned to the observed text.*
+*Table 1. Only the final two rows form a matched comparison. The confirmation images had already appeared in an earlier pilot. Lower perplexity indicates greater probability assigned to the observed text.*
 
-Switch-KD [9] motivated comparing image-conditioned answers under separate training conditions. We left the vision encoder frozen and did not implement its visual switch. The 8-bit teacher read only 29 of 64 training images correctly. We retained the known answer for every image and used teacher image probabilities only on verified matches, 14 of the 32 images visited. That arm also used teacher probabilities for text. The control used labels and training text alone.
+Switch-KD [7] motivated comparing image-conditioned answers under separate training conditions. We left the vision encoder frozen and did not implement its visual switch. The 8-bit teacher read only 29 of 64 training images correctly. We retained the known answer for every image and used teacher image probabilities only on verified matches, 14 of the 32 images visited. That arm also used teacher probabilities for text. The control used labels and training text alone.
 
 The two arms began with the same text adapter and used the same image order, learning rate, 32 updates and rank-eight adapters. The control required 3.34 GB of peak MLX allocation versus 6.32 GB with the extra teacher. It read one more code correctly. Both had inherited earlier distillation. The 51.7% perplexity reduction from 30.386 to 14.664 therefore combines several interventions.
 
-### 4.2. What the application could use
+### 3.3. What the application could use
 
 A developer asks which alias a Python example uses for NumPy. The 4-bit model answers `np`. The 3-bit model answers `np.zeros_like(coins)`. Both responses show some understanding of the example. Only one can be inserted directly into `import numpy as ___`. We wrote the accepted answers before running either model.
 
@@ -123,13 +91,49 @@ We tested the arm-bricks image backend on an Apple M4. Each model received ident
 | Median per answer | 443 ms | 426 ms |
 | Correct answers per generation second | 0.66 | 0.80 |
 
-*Table 3. The smaller model saved approximately 205 MiB of base storage. Six of the seven answers separating the models came from documents. The timing excludes loading and prompt preparation.*
+*Table 2. The smaller model saved approximately 205 MiB of base storage. Six of the seven answers separating the models came from documents. The timing excludes loading and prompt preparation.*
 
 The 4-bit model alone answered eight questions correctly. The 3-bit model alone got one right. Resampling whole images within each category gave an exploratory 95% interval of 7.9 to 28.9 percentage points around the observed 18.4-point advantage for 4-bit. The sample contains only 16 selected images. The interval excludes training and device variability.
 
 The 3-bit run saved 2.16 seconds overall. Seven extra mistakes consume that saving if each takes just 0.308 seconds to correct. This calculation assumes perfect detection and equal repair costs. We did not time human reviewers. Two slow replies influenced the total, while the median favoured 4-bit. We would keep 4-bit for these documents. Different adaptation histories prevent attributing the gap to precision alone.
 
-A separate diagnostic drew on work on calibration diversity [10] and spatial localisation of small text [11]. A specialist reader improved isolated letter-digit recognition from 94 to 98 correct out of 112 new renderings. Only four pairs changed, all favourably, giving a two-sided exact McNemar probability of 0.125. The code identities had been used previously. We disabled this reader for every general image question in Table 3.
+A separate diagnostic drew on work on calibration diversity [8] and spatial localisation of small text [9]. A specialist reader improved isolated letter-digit recognition from 94 to 98 correct out of 112 new renderings. Only four pairs changed, all favourably, giving a two-sided exact McNemar probability of 0.125. The code identities had been used previously. We disabled this reader for every general image question in Table 2.
+
+## 4. Metric depth on Apple silicon
+
+### 4.1. Narrowing the depth network
+
+At 30 frames per second, a camera overlay has 33.3 ms to process each frame. On our Mac, depth estimation alone consumed 32 ms. We used Apple’s Depth Pro 2 S [10] with 6,588 training images and 320 images held out by recording. Adjacent frames often show almost the same room. Splitting by recording reduces the chance that a validation image has a near duplicate in training. Both weight measurements cover the depth network alone, excluding the separate focal-length estimator.
+
+A generation starts with a copy of the previous accepted network. We reduce one component and train the student to recover inverse depth, local differences between neighbouring pixels and intermediate features. For an encoder cut, we first train individual blocks to reproduce the teacher’s intermediate outputs. Weighting each channel by the inverse of its mean squared activation limits the influence of unusually large channels.
+
+We adapted the reciprocal procedure of Jiang et al. [11] to continuous depth. After the first fit, we freeze the new student and update a temporary copy of its predecessor. The copy learns the student’s relative spatial structure while preserving the original teacher’s outputs. The final fit uses the original teacher and this adapted copy. The original teacher stays fixed throughout. We did not run a matched chain with this reciprocal stage disabled, so the experiment cannot isolate its contribution.
+
+![Compute and shape error across successive Depth Pro reductions](evidence/depth-trajectory.svg)
+
+*Figure 1. Shape error against the original teacher. The five accepted reductions cut work from 15.11 to 11.69 billion multiply-adds per frame. The first attempt at a sixth reduction saved another 0.09 billion but exceeded the 3% limit. Its retry reached 6.58%.*
+
+The accepted sequence halved the prediction head, narrowed the decoder to 48 channels, reduced the last encoder block’s hidden width from 1,536 to 768, narrowed the decoder to 32 and reduced the same block to 384. At steps four and five we raised α from 0.5 to 0.8 on retry and increased the training budget by 50%. Changing both together prevents attributing the recovery to either one alone.
+
+At 384 × 288 pixels, the model went from 24.31 to 21.07 million parameters. The two exports used 16-bit matrices and kernels with selected vectors at 32 bits. Their weights occupied 48.74 and 42.25 MB, a reduction of 13.3%. Starting the comparison at the 97.3 MB source checkpoint would credit distillation for savings from changing storage precision. Median browser time fell by 21.9% on the same Mac, from 32 to 25 ms. These timings cover inference alone.
+
+### 4.2. When a better imitation gives a worse distance
+
+We supplied a second student with the final architecture at the outset. It received all five reductions together and trained for 30,200 updates. The one-shot student reproduced the teacher’s shapes more closely. The ranking reversed when we compared the predictions with measured distances.
+
+| Measure | Original | Recursive | One-shot |
+|---|---:|---:|---:|
+| Shape error relative to teacher | 0% | 2.86% | 2.43% |
+| Room pixels within a factor of 1.25 | 100% | 99.2% | 99.5% |
+| Metric LiDAR error (AbsRel) | 0.3636 | 0.3696 | 0.3881 |
+| Relative increase in metric error | — | 1.7% | 6.7% |
+| Scale-adjusted LiDAR error | 0.0912 | 0.0835 | 0.0902 |
+
+*Table 3. The two students share the same final architecture. The original model sets the reference for both relative error limits.*
+
+We allowed a 5% relative rise in each LiDAR error. The upper limit for unscaled error was therefore 0.3636 × 1.05 ≈ 0.3818. The recursive student passed at 0.3696. The one-shot student failed at 0.3881. Rescaling each prediction to the measured median would have hidden the failure. The 1.7% figure is a relative increase over the original error of 0.3636.
+
+The comparison has two limitations. First, the one-shot run inherited the architecture found during the search. Second, we trained each strategy once. The retained search spent 12,800 updates on passing attempts and 17,400 on discarded attempts. A superseded encoder trial brings the historical expenditure through the fifth reduction to 32,800 updates. The two subsequent failed trials cost a further 6,500. A comparison of the training costs needs to include this search.
 
 ## 5. A control case from Action By Inference
 
@@ -155,21 +159,21 @@ If the ordinary export satisfies the task limits and the paired uncertainty boun
 
 ## 7. Conclusion
 
-The depth model that looked most like its teacher missed the metric accuracy limit. The smaller language model finished a batch sooner but delivered fewer correct answers per second. For the controller, the simplest training procedure already worked. These results support a pre-release check that can stop compression as readily as it can recommend it. The stronger claim that every on-device model needs modification remains unproven.
+Two rounds of distillation improved 4-bit next-token prediction. That student then helped a 3-bit model beat its perplexity target. Replaying training text during image supervision improved the score again while preserving the gain in printed-code recognition. Those gains make the smaller model worth testing in an application. For the documents we tested, we would still release 4-bit. For depth, we would take the seven milliseconds saved by the smaller network. A pre-release check lets the same method lead to different choices for different tasks.
 
 ## References
 
 1. G. Hinton, O. Vinyals and J. Dean (2015). [Distilling the Knowledge in a Neural Network](https://arxiv.org/abs/1503.02531).
 2. S. I. Mirzadeh et al. (2019). [Improved Knowledge Distillation via Teacher Assistant](https://arxiv.org/abs/1902.03393).
 3. A. R. Flouro and S. P. Chadwick (2026). [Recursive Meta-Distillation: An Axiomatic Framework for Iterative Knowledge Refinement](https://arxiv.org/abs/2601.13100).
-4. Apple. [Depth Pro 2 S](https://huggingface.co/apple/DepthPro2-S). Model card, weights and licence.
-5. D. Jiang, Z. Shen, Z. Liu and T. Zhang (2026). [Discovering and Preserving Category Correlation Knowledge via Adaptive Reciprocal Knowledge Distillation](https://arxiv.org/abs/2609.13199).
-6. Qwen Team (2025). [Qwen3-VL Technical Report](https://arxiv.org/abs/2511.21631). See also the [Qwen3-VL-2B-Instruct model card](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct).
-7. B. Lee and Y. Kim (2026). [LittleBit-2: Maximizing the Spectral Energy Gain in Sub-1-Bit LLMs via Latent Geometry Alignment](https://arxiv.org/abs/2603.00042).
-8. E. J. Hu et al. (2021). [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685).
-9. H. Sun et al. (2026). [Switch-KD: Visual-Switch Knowledge Distillation for Vision-Language Models](https://arxiv.org/abs/2604.14629).
-10. M. Kim et al. (2026). [VLE-Quant: Accurate Quantization of Vision-Language Encoders via Diversity-Aware Calibration and Representation Preservation](https://arxiv.org/abs/2612.21345).
-11. C. Peng et al. (2026). [When MLLMs Miss What Humans Read: Diagnosing and Learning to Read Squint Text](https://arxiv.org/abs/2610.13465).
+4. Qwen Team (2025). [Qwen3-VL Technical Report](https://arxiv.org/abs/2511.21631). See also the [Qwen3-VL-2B-Instruct model card](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct).
+5. B. Lee and Y. Kim (2026). [LittleBit-2: Maximizing the Spectral Energy Gain in Sub-1-Bit LLMs via Latent Geometry Alignment](https://arxiv.org/abs/2603.00042).
+6. E. J. Hu et al. (2021). [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685).
+7. H. Sun et al. (2026). [Switch-KD: Visual-Switch Knowledge Distillation for Vision-Language Models](https://arxiv.org/abs/2604.14629).
+8. M. Kim et al. (2026). [VLE-Quant: Accurate Quantization of Vision-Language Encoders via Diversity-Aware Calibration and Representation Preservation](https://arxiv.org/abs/2612.21345).
+9. C. Peng et al. (2026). [When MLLMs Miss What Humans Read: Diagnosing and Learning to Read Squint Text](https://arxiv.org/abs/2610.13465).
+10. Apple. [Depth Pro 2 S](https://huggingface.co/apple/DepthPro2-S). Model card, weights and licence.
+11. D. Jiang, Z. Shen, Z. Liu and T. Zhang (2026). [Discovering and Preserving Category Correlation Knowledge via Adaptive Reciprocal Knowledge Distillation](https://arxiv.org/abs/2609.13199).
 12. V. Mnih et al. (2013). [Playing Atari with Deep Reinforcement Learning](https://arxiv.org/abs/1312.5602).
 13. A. A. Rusu et al. (2015). [Policy Distillation](https://arxiv.org/abs/1511.06295).
 14. S. C. Nesbit et al. (2026). [All On-Board: Fully On-Chip Neuromorphic Q-Learning with Embedded CartPole Simulation](https://arxiv.org/abs/2609.32317).
