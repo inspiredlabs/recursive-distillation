@@ -6,6 +6,12 @@ arm_learning_path: https://github.com/ArmDeveloperEcosystem/arm-learning-paths/p
 
 # Recursive Distillation
 
+**Does on-device AI need a post-processing step before release?** [Read the scientific white paper](recursive-distillation.pdf) or [browse the Markdown manuscript](recursive-distillation.md).
+
+Action By Inference reduced CartPole to eight weights. Depth Pro 2 S recovered seven milliseconds per frame. With Qwen3-VL-2B, the smaller model saved memory and made seven more mistakes on 38 image questions. Each experiment tests a different reason to check the model before release.
+
+Run `python3 scripts/check_release.py` to check the saved evidence without downloading models. To rebuild the PDF and figure, install `reportlab==4.4.10` in a virtual environment and run `python3 scripts/build_white_paper.py`.
+
 Which model would you trust to find a line on a tax form? Both Qwen3-VL-2B models read the year on the 2023 Form 1040. Asked for the line labelled *Adjusted gross income*, the adapted 3-bit model answered **10**. The adapted 4-bit model found **11**.
 
 **Keep 4-bit for documents.** On this M4 Mac, the smaller base saves about 205 MiB if it replaces the larger one. Six of the seven answers separating the two models came from document pages.

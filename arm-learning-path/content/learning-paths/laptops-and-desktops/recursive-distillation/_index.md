@@ -29,6 +29,10 @@ tools_software_languages:
   - Hugging Face
 further_reading:
   - resource:
+      title: Recursive Distillation scientific white paper (PDF)
+      link: https://github.com/inspiredlabs/recursive-distillation/blob/main/recursive-distillation.pdf
+      type: website
+  - resource:
       title: Recursive distillation example and validation record
       link: https://github.com/inspiredlabs/recursive-distillation
       type: website
@@ -52,3 +56,5 @@ learning_path_main_page: "yes"
 You want to save 205 MiB by switching from a 4-bit model to a 3-bit model. Both can read the year on a tax form. Can they also find the line for adjusted gross income?
 
 Start with the recorded answers, then train a small adapter on an Apple silicon Mac. You'll see why a lower text perplexity can leave a document-reading error untouched and how to test for it before you switch models.
+
+Read the [Recursive Distillation scientific white paper (PDF)](https://github.com/inspiredlabs/recursive-distillation/blob/main/recursive-distillation.pdf) to compare the control, depth and language experiments and see how to test a model before release.
