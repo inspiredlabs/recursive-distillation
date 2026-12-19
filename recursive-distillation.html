@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recursive Distillation Lowers Perplexity in Quantized Qwen3-VL-2B | Does on-device AI need a post-processing step before release?</title>
+<title>Recursive Distillation Lowers Perplexity</title>
 <meta name="author" content="Scott Phillips">
 <style>:root { color: #191919; background: white; font: 18px/1.57 Georgia, "Times New Roman", serif; }
 body { margin: 0 auto; padding: 3.4rem 1.25rem 6rem; max-width: 43rem; }
@@ -66,7 +66,7 @@ code { font-size: .87em; overflow-wrap: anywhere; }
 }
 </style></head>
 <body><nav aria-label="Article contents"><ol><li><a href="#abstract">Abstract</a></li><li><a href="#s1">1. Introduction</a></li><li><a href="#s2">2. Related work and method</a></li><li><a href="#s3">3. Lowering perplexity in Qwen3-VL-2B</a></li><li><a href="#s4">4. Metric depth on Apple silicon</a></li><li><a href="#s5">5. A control case from Action By Inference</a></li><li><a href="#s6">6. Discussion</a></li><li><a href="#s7">7. Conclusion</a></li><li><a href="#references">References</a></li><li><a href="#appendix">Appendix A. Measurements and reproduction</a></li></ol></nav>
-<main><article><header><h1>Recursive Distillation Lowers Perplexity in Quantized Qwen3-VL-2B</h1><p class="subtitle">Does on-device AI need a post-processing step before release?</p><p class="byline">Scott Phillips • Low Energy, High Performance Compute Specialist</p><p class="date">19 December 2026</p><p><a href="https://github.com/ArmDeveloperEcosystem/arm-learning-paths/pull/4197">Arm Learning Path</a> · <a href="https://svelte.dev/playground/13819d77c55f4b97b2ab021bc275cfb2">Depth demo</a> · <a href="https://github.com/inspiredlabs/recursive-distillation">Code and data</a></p>
+<main><article><header><h1>Recursive Distillation Lowers Perplexity</h1><p class="subtitle">Does on-device AI need a post-processing step before release?</p><p class="byline">Scott Phillips • Low Energy, High Performance Compute Specialist</p><p class="date">19 December 2026</p><p><a href="https://github.com/ArmDeveloperEcosystem/arm-learning-paths/pull/4197">Arm Learning Path</a> · <a href="https://svelte.dev/playground/13819d77c55f4b97b2ab021bc275cfb2">Depth demo</a> · <a href="https://github.com/inspiredlabs/recursive-distillation">Code and data</a></p>
 </header><section id="abstract"><h2>Abstract</h2>
 <p>Recursive distillation lowered perplexity in two successive rounds of training on a 4-bit language model. We first trained 4-bit Qwen3-VL-2B with an 8-bit teacher, then blended the teacher’s predictions with the first student’s. Across 32,768 held-out next-token predictions, perplexity fell from 13.468 to 12.841 and then to 12.703, a 5.68% reduction. With the improved 4-bit model as teacher, the 3-bit student’s perplexity fell from 16.485 to 15.469, a 6.16% reduction that beat our target of 15.55. Pairing labelled images with text replay brought perplexity to 14.664 and improved recognition from 14 to 29 of 32 printed codes. Across all adaptation stages, the final 3-bit model achieved 51.7% lower perplexity than its unadapted base. We also applied the approach to Apple’s Depth Pro 2 S, reducing median browser inference time from 32 to 25 ms within the chosen accuracy limits. Together these experiments show how a pre-release training and evaluation step can recover quality while preserving the storage advantages of a smaller model.</p>
 </section><section id="s1"><h2>1. Introduction</h2>

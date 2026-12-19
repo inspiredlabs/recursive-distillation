@@ -3,9 +3,9 @@ url: https://github.com/ArmDeveloperEcosystem/arm-learning-paths/pull/4197
 status: work-in-progress
 ---
 
-# Recursive Distillation
+# Recursive Distillation Lowers Perplexity
 
-[Standalone HTML](../recursive-distillation.html) · [Recursive Distillation (PDF)](../recursive-distillation.pdf) · [Manuscript and references](../recursive-distillation.md)
+[Standalone HTML](../recursive-distillation.html) · [Recursive Distillation Lowers Perplexity (PDF)](../recursive-distillation.pdf) · [Manuscript and references](../recursive-distillation.md)
 
 [Arm Learning Path](https://github.com/ArmDeveloperEcosystem/arm-learning-paths/pull/4197) links to the contribution for review. The [overview](content/learning-paths/laptops-and-desktops/recursive-distillation/_index.md) and [Validating the Method](content/learning-paths/laptops-and-desktops/recursive-distillation/validating-the-method.md) mirror the Hugo sources on the contribution branch.
 

@@ -4,7 +4,7 @@ status: work-in-progress
 arm_learning_path: https://github.com/ArmDeveloperEcosystem/arm-learning-paths/pull/4197
 ---
 
-# Recursive Distillation Lowers Perplexity in Quantized Qwen3-VL-2B
+# Recursive Distillation Lowers Perplexity
 
 **Does on-device AI need a post-processing step before release?**
 

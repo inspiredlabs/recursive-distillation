@@ -74,7 +74,7 @@ def render():
     return f"""<!DOCTYPE html>
 <html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title[2:]} | {subtitle.strip("*")}</title>
+<title>{title[2:]}</title>
 <meta name="author" content="Scott Phillips">
 <style>{css}</style></head>
 <body><nav aria-label="Article contents"><ol>{''.join(toc)}</ol></nav>
