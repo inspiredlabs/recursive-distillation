@@ -29,7 +29,7 @@ tools_software_languages:
   - Hugging Face
 further_reading:
   - resource:
-      title: Recursive Distillation scientific white paper (PDF)
+      title: Recursive Distillation (PDF)
       link: https://github.com/inspiredlabs/recursive-distillation/blob/main/recursive-distillation.pdf
       type: website
   - resource:
@@ -57,4 +57,4 @@ You want to save 205 MiB by switching from a 4-bit model to a 3-bit model. Both 
 
 Start with the recorded answers, then train a small adapter on an Apple silicon Mac. You'll see why a lower text perplexity can leave a document-reading error untouched and how to test for it before you switch models.
 
-Read the [Recursive Distillation scientific white paper (PDF)](https://github.com/inspiredlabs/recursive-distillation/blob/main/recursive-distillation.pdf) to compare the control, depth and language experiments and see how to test a model before release.
+Read the [Recursive Distillation (PDF)](https://github.com/inspiredlabs/recursive-distillation/blob/main/recursive-distillation.pdf) to compare the depth, language and control experiments and see how to test a model before release.
